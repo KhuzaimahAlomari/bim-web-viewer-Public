@@ -122,22 +122,20 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .prog .row b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .track{height:6px;border-radius:3px;background:var(--soft);margin-top:6px;overflow:hidden}
 .track i{display:block;height:100%;background:var(--pru);border-radius:3px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
-.figs div{display:flex;flex-direction:column}
-.figs dt{order:2;color:var(--mute);font-size:12px}
-.figs dd{margin:0;font:600 17px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}
 .models{display:flex;flex-wrap:wrap;gap:5px}
 .models span{font-size:11.5px;border:1px solid var(--rule);border-radius:5px;padding:1px 7px;color:var(--mute)}
 .foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
 .foot>div{flex:1 1 auto}.foot>div span{display:block}
 .foot .open{flex:none;color:var(--pru);font-weight:600;font-size:14px;white-space:nowrap}
-.qa{color:var(--amb)}
+.prog .row+.track{margin-bottom:10px}
+.track.act i{background:var(--grn)}
+.prog .delay{padding-top:8px;border-top:1px solid var(--rule)}
+.prog .dates{margin-top:8px}
+.prog b.late{color:light-dark(#c1121f,#ff5a63)}
 .card.pend{border-style:dashed;background:transparent}
 .card.pend:hover{transform:none;box-shadow:none;border-color:var(--rule)}
 .card.pend .thumb{background:var(--soft)}
 .card.pend .ph{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
-.card.pend .figs dd{color:var(--mute);font-weight:500}
-.card.pend .figs dd.v{color:var(--ink);font-weight:600}
 .badge.r{left:auto;right:12px}
 .track.grey i{background:var(--mute)}
 .s-pend i{background:transparent;border:1.5px solid var(--mute)}
@@ -287,47 +285,40 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
       : p.status === 'In progress' && isFinite(fi) ? `${nf(Math.ceil((fi - TODAY) / DAY))} days to finish` : p.status === 'Completed' ? `Finished ${fmt(fi)}` : '';
   }
   // card for a project registered before its model / BOQ / schedule are published: contract data only
+  // progress block shared by both card kinds: planned (from the P6 S-curve), actual and delay (N/A until actual P6 updates exist)
+  function progress(p) {
+    const val = v => v == null ? null : Math.max(0, Math.min(100, v * 100));
+    const plan = p.placeholder || !p.s.cost ? null : val(p.planned), act = val(p.actual ?? p.s.actual ?? null);
+    const delay = p.delayDays ?? p.s.delayDays ?? null;
+    const bar = (lbl, v, cls) => `<div class="row"><span>${lbl}</span><b>${v == null ? 'N/A' : nf(v, 1) + '%'}</b></div>
+      <div class="track ${cls}" role="progressbar" aria-label="${lbl}" ${v == null ? 'aria-valuetext="N/A"' : `aria-valuenow="${v.toFixed(1)}"`} aria-valuemin="0" aria-valuemax="100"><i style="width:${v || 0}%"></i></div>`;
+    return `<div class="prog">${bar('Planned progress', plan, '')}${bar('Actual progress', act, 'act')}
+      <div class="row delay"><span>Delay</span><b class="${delay > 0 ? 'late' : ''}">${delay == null ? 'N/A' : delay > 0 ? `${nf(delay)} days late` : 'On schedule'}</b></div>
+      <div class="row dates"><span>${fmt(D(p.start))} → ${fmt(D(p.finish))}</span><span>${esc(when(p))}</span></div></div>`;
+  }
+  // card for a project registered before its model / BOQ / schedule are published
   function pending(p) {
-    const cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '', e100 = p.elapsed == null ? 0 : p.elapsed * 100;
+    const cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
     return `<div class="card pend" aria-label="${esc(p.name)} – BIM report in preparation">
       <div class="thumb"><span class="ph"><svg viewBox="0 0 64 40" width="96" aria-hidden="true"><path d="M6 34h52M12 34V18l10-6 10 6v16M32 34V22h20v12M18 34v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Model not yet published</span>
         <span class="badge ${cls}"><i></i>${esc(p.status)}</span><span class="badge r s-pend"><i></i>BIM data pending</span></div>
       <div class="body">
         <div><div class="meta">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.type)}</div><h2>${esc(p.name)}</h2></div>
-        <div class="prog"><div class="row"><span>Time elapsed</span><b>${p.elapsed == null ? '–' : nf(e100, 0) + '%'}</b></div>
-          <div class="track grey" role="progressbar" aria-label="Time elapsed" aria-valuenow="${e100.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${e100}%"></i></div>
-          <div class="row" style="margin-top:6px"><span>${fmt(D(p.start))} → ${fmt(D(p.finish))}</span><span>${esc(when(p))}</span></div></div>
-        <dl class="figs">
-          <div><dt>Budget cost</dt><dd class="v">${p.budget ? sar(p.budget) : '–'}</dd></div><div><dt>IFC models</dt><dd>Pending</dd></div>
-          <div><dt>BOQ link</dt><dd>Pending</dd></div><div><dt>P6 baseline</dt><dd>Pending</dd></div>
-        </dl>
-        <div class="foot"><div><span>Planned progress follows the P6 link</span></div><span class="soon">Report in preparation</span></div>
+        ${progress(p)}
+        <div class="foot"><div><span>Model, BOQ and P6 not yet linked</span></div><span class="soon">Report in preparation</span></div>
       </div></div>`;
   }
   function card(p) {
-    {
-      const s = p.s, n = s.elements || 0, st = D(p.start), fi = D(p.finish), cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
-      const p100 = Math.max(0, Math.min(100, p.planned * 100));
-      return `<a class="card" href="viewer/?project=${encodeURIComponent(p.id)}" aria-label="Open report: ${esc(p.name)}">
-        <div class="thumb"><span class="ph">No preview</span><img src="${p.base}thumb.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="badge ${cls}"><i></i>${esc(p.status)}</span></div>
-        <div class="body">
-          <div><div class="meta">${esc(p.code)} · ${esc(p.type)}${s.location ? ' · ' + esc(s.location) : ''}</div><h2>${esc(p.name)}</h2></div>
-          <div class="prog"><div class="row"><span>Planned progress</span><b>${nf(p100, 1)}%</b></div>
-            <div class="track" role="progressbar" aria-label="Planned progress" aria-valuenow="${p100.toFixed(1)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p100}%"></i></div>
-            <div class="row" style="margin-top:6px"><span>${fmt(st)} → ${fmt(fi)}</span><span>${esc(when(p))}</span></div></div>
-          <dl class="figs">
-            <div><dt>Budget cost</dt><dd>${p.budget ? sar(p.budget) : '–'}</dd></div>
-            <div><dt>Modeled cost${p.budget && s.cost ? ` · ${nf(s.cost / p.budget * 100, 0)}% of budget` : ''}</dt><dd>${s.cost ? sar(s.cost) : '–'}</dd></div>
-            <div><dt>Planned value to date</dt><dd>${s.cost ? sar(p.pv) : '–'}</dd></div>
-            <div><dt>Time elapsed</dt><dd>${p.elapsed == null ? '–' : nf(p.elapsed * 100, 0) + '%'}</dd></div>
-            <div><dt>Elements · BOQ linked</dt><dd>${nf(n)} · ${pct(s.linkedBoq, n)}%</dd></div>
-            <div><dt>Activities · P6 linked</dt><dd>${nf(s.activities)} · ${pct(s.linkedP6, n)}%</dd></div>
-          </dl>
-          <div class="models">${(p.models || s.models || []).map(m => `<span>${esc(m.name)}</span>`).join('')}</div>
-          <div class="foot"><div><span>${esc(s.schedule || 'Schedule')} · data date ${fmt(D(s.dataDate))}</span>${p.qa ? `<span class="qa">${nf(p.qa)} elements to fix in the model</span>` : ''}</div><span class="open">Open report ›</span></div>
-        </div></a>`;
-    }
+    const s = p.s, cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
+    return `<a class="card" href="viewer/?project=${encodeURIComponent(p.id)}" aria-label="Open report: ${esc(p.name)}">
+      <div class="thumb"><span class="ph">No preview</span><img src="${p.base}thumb.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <span class="badge ${cls}"><i></i>${esc(p.status)}</span></div>
+      <div class="body">
+        <div><div class="meta">${esc(p.code)} · ${esc(p.type)}${s.location ? ' · ' + esc(s.location) : ''}</div><h2>${esc(p.name)}</h2></div>
+        ${progress(p)}
+        <div class="models">${(p.models || s.models || []).map(m => `<span>${esc(m.name)}</span>`).join('')}</div>
+        <div class="foot"><div><span>${esc(s.schedule || 'Schedule')} · data date ${fmt(D(s.dataDate))}</span></div><span class="open">Open report ›</span></div>
+      </div></a>`;
   }
 
   document.addEventListener('click', e => {
