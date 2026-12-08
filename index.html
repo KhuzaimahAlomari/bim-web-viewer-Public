@@ -3,185 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Al Yasmeen SS – 4D/5D Viewer</title>
+<title>Algihaz BIM – Project reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a site engineer's plate — precise, calm, everything labelled.
-   IDEA: an engineering plate where the model is the figure and data sits in leader-line callouts.
-   PICTURE: the live structural model, full bleed, with two callouts pinned to the picked element.
-   COLOUR and TYPE: white plate, ink #10131a, carmine for the pick, prussian for schedule/cost; Literata figures, Inter labels.
-   LAYOUT: title strip, model + cards column, timeline rail along the bottom; cards slide over below 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#e2e5ea,#252a33);--panel:light-dark(#ffffff,#141820);--soft:light-dark(#f5f6f8,#1a1f28);--car:light-dark(#c1121f,#ff5a63);--pru:light-dark(#0b4f8a,#5aa2e6);--shadow:light-dark(0 6px 24px rgba(16,19,26,.12),0 6px 24px rgba(0,0,0,.5))}
+/* VOICE: a plain project register — calm, factual.
+   IDEA: the drawing register on a site office wall: one row per project, open the drawing set from it.
+   PICTURE: the project rows themselves, with their headline figures.
+   COLOUR and TYPE: white plate, ink #10131a, prussian links; Literata titles, Inter figures.
+   LAYOUT: title strip, then a single column of project rows. (Interim list — the full portal replaces it.) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#e2e5ea,#252a33);--soft:light-dark(#f5f6f8,#1a1f28);--pru:light-dark(#0b4f8a,#5aa2e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
-h1,h2,.fig-n{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
-.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between;padding:14px max(2vw,14px) 12px;border-bottom:1px solid var(--rule)}
-.top h1{font-size:clamp(20px,2.2vw,28px);text-wrap:balance}
-.sub{color:var(--mute);font-size:13px;margin-top:4px}
-.kpis{display:flex;flex-wrap:wrap;gap:6px 26px}
-.kpi b{display:block;font:600 20px/1.1 Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi span{color:var(--mute);font-size:12px}
+header.band{border-bottom:1px solid var(--rule);max-width:none}
+header h1{font-size:clamp(28px,3.4vw,40px)}
+header p{color:var(--mute);margin:6px 0 0}
+.list{display:grid;gap:12px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:18px 20px;border:1px solid var(--rule);border-radius:12px;text-decoration:none;color:inherit}
+.proj:hover,.proj:focus-visible{background:var(--soft);border-color:var(--pru)}
+.proj h2{font-size:21px}
+.meta{color:var(--mute);font-size:13px}
+.figs{display:flex;flex-wrap:wrap;gap:4px 24px;grid-column:1/2}
+.figs span{font-size:13px;color:var(--mute);white-space:nowrap}.figs b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.open{grid-row:1/3;grid-column:2;color:var(--pru);font-weight:600;white-space:nowrap}
+.empty{color:var(--mute)}
+@media(max-width:600px){.proj{grid-template-columns:1fr}.open{grid-row:auto;grid-column:1}}
 </style>
-<div class="app">
-<header class="top">
-  <div><h1>Al Yasmeen 110/13.8 kV Substation</h1>
-  <div class="sub">Federated model: Structural · Electrical · Mechanical · Site works — linked to BOQ (Total Direct Cost) and P6 baseline R00</div></div>
-  <div class="kpis" id="kpis"><div class="kpi"><b>Loading…</b><span>model, BOQ and schedule</span></div></div>
+<header class="band">
+  <h1>Project reports</h1>
+  <p>Algihaz BIM Department · 3D / 4D / 5D reports linked to BOQ and P6 schedules</p>
 </header>
-
-<style>
-.main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:0}
-.stage{position:relative;overflow:hidden;background:var(--bg);touch-action:none}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
-.grp{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
-.tb{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;position:relative}
-.tb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tb:hover{background:var(--soft)}.tb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tb+.tb{border-top:1px solid var(--rule)}
-.tb .tip{position:absolute;left:52px;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:12px;padding:4px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}
-.tb:hover .tip,.tb:focus-visible .tip{opacity:1}
-.seg{position:absolute;right:12px;top:12px;z-index:4;display:flex;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);padding:3px;gap:2px}
-.seg button{border:0;background:none;padding:0 12px;height:36px;border-radius:7px;cursor:pointer;font-size:13px;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--soft);color:var(--ink);font-weight:600}
-.secp{position:absolute;left:68px;top:12px;z-index:5;width:260px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);padding:10px 14px 12px;font-size:12.5px}
-.secp[hidden]{display:none}.sech{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}.sech b{font:600 15px Literata,Georgia,serif}
-.secp .x{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:18px}
-.srow{padding:6px 0;border-top:1px solid var(--rule)}.slab{display:flex;justify-content:space-between;color:var(--mute)}.slab b{color:var(--ink);font-weight:600}
-.srow label{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;color:var(--mute)}.srow input{height:24px}
-.chk2{display:flex;gap:6px;align-items:center;margin:6px 0;color:var(--mute)}
-.secb{display:flex;flex-wrap:wrap;gap:6px}.secb button{flex:1 1 auto;height:34px;border:1px solid var(--rule);background:var(--soft);border-radius:8px;cursor:pointer;font-size:12.5px;padding:0 8px}.secb button:disabled{opacity:.45;cursor:default}
-@media(max-width:600px){.secp{left:60px;right:8px;width:auto}}
-.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 12px;border-radius:8px;z-index:4;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
-.hint:empty{display:none}
-.mlabel{position:absolute;z-index:3;transform:translate(-50%,-50%);background:var(--car);color:#fff;font:600 12px/1 Inter,sans-serif;padding:5px 7px;border-radius:6px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
-.mlabel small{font-weight:400;opacity:.85;margin-left:4px}
-.load{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:var(--bg)}
-.load div{width:min(320px,80%)}.load p{margin:0 0 10px;color:var(--mute)}
-.bar{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pru);transition:width .2s}
-</style>
-<main class="main">
-  <section class="stage" id="stage" aria-label="3D model">
-    <canvas id="c"></canvas>
-    <svg id="leaders"></svg>
-    <div class="tools" role="toolbar" aria-label="Viewer tools">
-      <div class="grp">
-        <button class="tb" id="t-sel" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg><span class="tip">Select (S)</span></button>
-        <button class="tb" id="t-dist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="tip">Measure length (L)</span></button>
-        <button class="tb" id="t-area" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 18l3-12 11 3 2 9z"/><circle cx="4" cy="18" r="1.5"/><circle cx="7" cy="6" r="1.5"/><circle cx="18" cy="9" r="1.5"/><circle cx="20" cy="18" r="1.5"/></svg><span class="tip">Measure area (A)</span></button>
-      </div>
-      <div class="grp">
-        <button class="tb" id="t-sec" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 12l8 4.5 8-4.5" stroke-dasharray="2 2"/></svg><span class="tip">Section box (B)</span></button>
-        <button class="tb" id="t-real" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tip">Realistic materials and sun shadows (R)</span></button>
-        <button class="tb" id="t-focus" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12c2.5-4.5 5.5-7 9-7s6.5 2.5 9 7c-2.5 4.5-5.5 7-9 7s-6.5-2.5-9-7z"/></svg><span class="tip">Ghost other elements on pick</span></button>
-        <button class="tb" id="t-fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tip">Fit model (F)</span></button>
-        <button class="tb" id="t-clear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span class="tip">Clear measurements</span></button>
-      </div>
-    </div>
-    <div class="seg" role="group" aria-label="Colour by">
-      <button data-cm="status" aria-pressed="true">4D status</button><button data-cm="trade" aria-pressed="false">Trade</button><button data-cm="material" aria-pressed="false">Material</button>
-    </div>
-    <div class="secp" id="secpanel" hidden>
-      <div class="sech"><b>Section box</b><button class="x" id="secclose" aria-label="Close section box">×</button></div>
-      <div id="secrows"></div>
-      <label class="chk2"><input type="checkbox" id="secshow" checked> Show box outline</label>
-      <div class="secb"><button id="secfit" disabled>Fit to selection</button><button id="seclevel">Cut above view centre</button><button id="secreset">Reset</button></div>
-    </div>
-    <div class="hint" id="hint"></div>
-    <div class="load" id="load"><div><p id="loadtxt">Loading model…</p><div class="bar"><i id="loadbar"></i></div></div></div>
-  </section>
-
-<style>
-.cards{border-left:1px solid var(--rule);overflow:auto;background:var(--panel);display:flex;flex-direction:column}
-.card{padding:16px 18px;border-bottom:1px solid var(--rule)}
-.card h2{font-size:17px;margin-bottom:4px}
-.card .cap{color:var(--mute);font-size:12px;margin:0 0 10px}
-.fig-n{font-size:32px;font-variant-numeric:tabular-nums}
-.fig-n small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
-#scurve{position:relative;height:130px;margin-top:8px}#scurve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 6px;border-radius:7px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
-.row:hover{background:var(--soft)}.row[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--pru)}
-.row .sw{width:10px;height:10px;border-radius:2px}.row .chk{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--mute)}.row[aria-pressed=true] .chk{background:var(--pru);border-color:var(--pru);box-shadow:inset 0 0 0 2px var(--panel)}#models .row{grid-template-columns:14px minmax(0,1fr) auto}#models .row[aria-pressed=true]{box-shadow:none}#models .row[aria-pressed=false] .t{color:var(--mute)}
-.row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .v{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px;white-space:nowrap}
-.row .meter{grid-column:2/4;height:3px;background:var(--rule);border-radius:2px}.row .meter i{display:block;height:100%;border-radius:2px}
-.acts .row{grid-template-columns:minmax(0,1fr) auto}
-.acts .t small{display:block;color:var(--mute);font-size:11.5px}
-.empty{color:var(--mute);font-size:13px;padding:6px}
-.cardtoggle{display:none}
-@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.cards{position:absolute;right:0;top:0;bottom:0;width:min(340px,92%);z-index:6;transform:translateX(100%);transition:transform .2s;box-shadow:var(--shadow)}.cards.open{transform:none}
-.cardtoggle{display:block;position:absolute;right:12px;top:60px;z-index:7;height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:9px;background:var(--panel);box-shadow:var(--shadow);cursor:pointer;font-size:13px}}
-</style>
-  <button class="cardtoggle" id="cardtoggle" aria-expanded="false">Cards</button>
-  <aside class="cards" id="cards" aria-label="Report cards">
-    <div class="card"><h2>Models</h2><p class="cap">Tap a discipline to show or hide it</p><div id="models"></div></div>
-    <div class="card"><h2>Planned value to date</h2><p class="cap">Cost of modeled elements, spread across each activity's baseline dates</p>
-      <div class="fig-n" id="pv">–</div><div id="scurve"><svg></svg></div></div>
-    <div class="card"><h2 id="acth">Activities in progress</h2><p class="cap" id="actcap">On the timeline date · tap one to highlight its elements</p><div class="acts" id="acts"></div></div>
-    <div class="card"><h2>Modeled cost by trade</h2><p class="cap">Tap a trade to isolate it in the model</p><div id="trades"></div></div>
-  </aside>
+<main class="band">
+  <div class="list" id="list"><p class="empty">Loading projects…</p></div>
 </main>
-
-<style>
-.tl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px max(2vw,14px) 12px;border-top:1px solid var(--rule)}
-.play{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);cursor:pointer;display:grid;place-items:center}
-.play svg{width:16px;height:16px;fill:currentColor}
-.track{position:relative;padding-top:18px}
-.ticks{position:absolute;left:0;right:0;top:0;height:16px}
-.ticks i{position:absolute;bottom:2px;width:2px;height:7px;background:var(--pru);opacity:.45;transform:translateX(-1px)}
-.ticks .today{height:16px;width:2px;background:var(--car);opacity:1;bottom:0}
-.ticks .tl-lab{position:absolute;top:-2px;font-size:11px;color:var(--car);transform:translateX(4px);white-space:nowrap}
-.track{padding-bottom:14px}.ticks .m{position:absolute;top:46px;font-size:10.5px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
-input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor:pointer}
-.date{text-align:right;min-width:150px}
-.date b{display:block;font:600 22px/1.1 Literata,Georgia,serif;white-space:nowrap}
-.legend{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
-@media(max-width:600px){.tl{grid-template-columns:auto minmax(0,1fr)}.date{grid-column:1/3;text-align:left;display:flex;gap:10px;align-items:baseline}.legend{grid-column:1/3}.ticks .m{display:none}}
-</style>
-<footer class="tl" aria-label="Timeline">
-  <button class="play" id="play" aria-label="Play timeline"><svg viewBox="0 0 16 16" id="playic"><path d="M4 2l10 6-10 6z"/></svg></button>
-  <div class="track"><div class="ticks" id="ticks"></div><input type="range" id="slider" min="0" max="100" value="0" aria-label="Timeline date"></div>
-  <div class="date"><b id="datel">–</b><span class="sub" id="dates">Baseline R00</span></div>
-  <div class="legend" id="legend"></div>
-</footer>
-</div>
-
-<style>
-.bub{position:absolute;z-index:5;width:300px;background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);font-size:13px;display:none;max-height:min(62vh,460px);overflow:auto}
-.bub header{position:sticky;top:0;background:var(--panel);display:flex;align-items:start;gap:8px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--rule);cursor:grab;border-top:3px solid var(--k);border-radius:12px 12px 0 0;touch-action:none}
-.bub header div{flex:1}.bub .eb{font-size:11.5px;color:var(--k);font-weight:600}
-.bub h3{font:600 15px/1.2 Literata,Georgia,serif;margin:2px 0 0}
-.bub .x{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:18px;line-height:1}
-.bub .x:hover{background:var(--soft)}
-.bub dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;padding:10px 14px}
-.bub dt{color:var(--mute)}.bub dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.bub .big{display:flex;gap:16px;padding:10px 14px 0}
-.bub .big div b{display:block;font:600 20px/1.1 Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bub .big div span{font-size:11.5px;color:var(--mute)}
-.bub .sec{padding:8px 14px 0;font-size:11.5px;color:var(--mute);font-weight:600;border-top:1px solid var(--rule);margin-top:4px}
-.bub .desc{padding:4px 14px 0;color:var(--mute)}
-.bub details{border-top:1px solid var(--rule);padding:8px 14px}.bub summary{cursor:pointer;color:var(--pru);font-weight:500}
-.bub details h4{margin:10px 0 4px;font-size:12px}
-.bub details dl{padding:0}
-.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;color:#fff}
-#b1{--k:var(--car)}#b2{--k:var(--pru)}
-.mtabs{display:none}
-@media(max-width:700px){.bub{left:8px!important;right:8px;width:auto;top:auto!important;bottom:8px;max-height:52%}.bub header{cursor:default;flex-wrap:wrap}.mtabs{display:flex;gap:4px;width:100%;order:-1}.mtabs button{flex:1;height:34px;border:1px solid var(--rule);background:none;border-radius:7px;font-size:12.5px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--soft);font-weight:600}.stage[data-tab=b2] #b1,.stage:not([data-tab=b2]) #b2{display:none!important}}
-@media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}.kpis{flex-wrap:nowrap;overflow-x:auto;gap:18px}.kpi b{font-size:16px}.kpi span{font-size:11px;white-space:nowrap}}
-</style>
-<script type="module" src="app.js"></script>
+<script>
+{
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = (v, d = 0) => Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: d });
+  const sarM = v => 'SAR ' + (v >= 1e6 ? nf(v / 1e6, 2) + 'M' : nf(v / 1e3) + 'k');
+  const fmt = s => s ? new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '–';
+  (async () => {
+    const list = document.getElementById('list');
+    try {
+      const reg = await (await fetch('projects/projects.json')).json();
+      const rows = await Promise.all(reg.projects.map(async p => { try { return { ...p, s: await (await fetch(`projects/${encodeURIComponent(p.id)}/summary.json`)).json() }; } catch (e) { return { ...p, s: {} }; } }));
+      list.innerHTML = rows.length ? rows.map(p => { const s = p.s, n = s.elements || 0;
+        return `<a class="proj" href="viewer/?project=${encodeURIComponent(p.id)}"><div><h2>${esc(p.name)}</h2><div class="meta">${esc(p.code)} · ${esc(p.type || '')} · ${esc(p.models.map(m => m.name).join(', '))}</div></div>
+        <span class="open">Open report ›</span>
+        <div class="figs"><span><b>${nf(n)}</b> elements</span><span><b>${sarM(s.cost)}</b> modeled cost</span><span><b>${n ? Math.round(s.linkedBoq / n * 100) : 0}%</b> linked to BOQ</span><span><b>${n ? Math.round(s.linkedP6 / n * 100) : 0}%</b> linked to P6</span><span>${esc(fmt(s.start))} → ${esc(fmt(s.finish))}</span><span>Updated ${esc(fmt(s.updated))}</span></div></a>`; }).join('')
+        : '<p class="empty">No projects published yet.</p>';
+    } catch (e) { list.innerHTML = '<p class="empty">Could not load the project list.</p>'; }
+  })();
+}
+</script>
 </body>
 </html>

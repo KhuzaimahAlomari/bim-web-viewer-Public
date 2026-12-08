@@ -1,0 +1,78 @@
+{
+ "boqColumnsMissing": [],
+ "models": {
+  "STR": {
+   "elements": 1161,
+   "noRef": 34,
+   "refNA": 0,
+   "refLinked": 1127,
+   "refViaParent": 0,
+   "noAct": 37,
+   "actLinked": 1124
+  },
+  "ELE": {
+   "elements": 3777,
+   "noRef": 21,
+   "refNA": 1290,
+   "refLinked": 2142,
+   "refViaParent": 204,
+   "noAct": 0,
+   "actLinked": 3625
+  },
+  "MEC": {
+   "elements": 2116,
+   "noRef": 6,
+   "refNA": 0,
+   "refLinked": 2110,
+   "refViaParent": 0,
+   "noAct": 5,
+   "actLinked": 2111
+  },
+  "SITE": {
+   "elements": 237,
+   "noRef": 0,
+   "refNA": 0,
+   "refLinked": 237,
+   "refViaParent": 0,
+   "noAct": 9,
+   "actLinked": 228
+  }
+ },
+ "unmatchedRefs": [
+  [
+   "N/A",
+   1290
+  ],
+  [
+   "E.25.1",
+   274
+  ],
+  [
+   "E.25.9.3",
+   23
+  ],
+  [
+   "E.25.9.4",
+   14
+  ],
+  [
+   "E.25.9.2",
+   9
+  ],
+  [
+   "E.25.9.1",
+   4
+  ]
+ ],
+ "unmatchedActs": [
+  [
+   "N/A",
+   150
+  ],
+  [
+   "Remote End (NAP-2 SS)",
+   2
+  ]
+ ],
+ "rateDiffersFromBoq": 1642
+}

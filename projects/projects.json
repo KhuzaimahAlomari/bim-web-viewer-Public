@@ -1,0 +1,29 @@
+{
+ "projects": [
+  {
+   "id": "al-yasmeen",
+   "code": "00100656",
+   "name": "Al Yasmeen 110/13.8 kV Substation",
+   "type": "MV/HV Substation",
+   "models": [
+    {
+     "tag": "STR",
+     "name": "Structural"
+    },
+    {
+     "tag": "ELE",
+     "name": "Electrical"
+    },
+    {
+     "tag": "MEC",
+     "name": "Mechanical"
+    },
+    {
+     "tag": "SITE",
+     "name": "Site works"
+    }
+   ],
+   "updated": "2026-12-08"
+  }
+ ]
+}

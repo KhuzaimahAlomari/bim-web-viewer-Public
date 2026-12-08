@@ -1,3 +1,3 @@
-# Al Yasmeen SS – BIM 4D/5D Viewer
+# Algihaz BIM – project reports
 
-Live page: https://khuzaimahalomari.github.io/bim-web-viewer-Public/
+Live site: https://khuzaimahalomari.github.io/bim-web-viewer-Public/
