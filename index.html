@@ -66,7 +66,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
   <div class="totals">
     <div class="kpis" id="kpis"></div>
     <figure class="curve" style="margin:0">
-      <h2 id="curve-h">Planned value – combined S-curve</h2>
+      <h2 id="curve-h">Planned value – combined S-curve of published reports</h2>
       <svg id="curve" role="img" aria-labelledby="curve-h"></svg>
     </figure>
   </div>
@@ -92,9 +92,11 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     <input class="search" id="q" type="search" placeholder="Search name or code" autocomplete="off">
     <div class="fgroup" role="group" aria-label="Project type"><span class="lbl">Type</span><span id="f-type" style="display:contents"></span></div>
     <div class="fgroup" role="group" aria-label="Status"><span class="lbl">Status</span><span id="f-status" style="display:contents"></span></div>
+    <div class="fgroup" role="group" aria-label="BIM report"><span class="lbl">Report</span><span id="f-report" style="display:contents"></span></div>
     <label class="fgroup push"><span class="lbl">Sort</span>
       <select class="sort" id="sort">
         <option value="finish">Finish date</option>
+        <option value="budget">Budget cost</option>
         <option value="cost">Modeled cost</option>
         <option value="planned">Planned progress</option>
         <option value="name">Name</option>
@@ -126,7 +128,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .figs dd{margin:0;font:600 17px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}
 .models{display:flex;flex-wrap:wrap;gap:5px}
 .models span{font-size:11.5px;border:1px solid var(--rule);border-radius:5px;padding:1px 7px;color:var(--mute)}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
 .foot>div{flex:1 1 auto}.foot>div span{display:block}
 .foot .open{flex:none;color:var(--pru);font-weight:600;font-size:14px;white-space:nowrap}
 .qa{color:var(--amb)}
@@ -135,8 +137,11 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .card.pend .thumb{background:var(--soft)}
 .card.pend .ph{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
 .card.pend .figs dd{color:var(--mute);font-weight:500}
+.card.pend .figs dd.v{color:var(--ink);font-weight:600}
+.badge.r{left:auto;right:12px}
+.track.grey i{background:var(--mute)}
 .s-pend i{background:transparent;border:1.5px solid var(--mute)}
-.foot .soon{color:var(--mute);font-weight:600;white-space:nowrap}
+.foot .soon{flex:none;color:var(--mute);font-weight:600;white-space:nowrap}
 .empty{grid-column:1/-1;color:var(--mute);padding:40px 0;text-align:center}
 .empty button{margin-top:10px}
 </style>
@@ -161,8 +166,9 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 
   // Standard project types of the company scope are always offered as filters, plus any other type found.
   const TYPES = ['MV/HV Substation', 'OHTL', 'Underground Cables'];
-  const STATUSES = [['Data pending', 's-pend'], ['Not started', ''], ['In progress', 's-prog'], ['Completed', 's-done'], ['On hold', 's-hold']];
-  const state = { q: params.get('q') || '', type: params.get('type') || '', status: params.get('status') || '', sort: params.get('sort') || 'finish' };
+  const STATUSES = [['Not started', ''], ['In progress', 's-prog'], ['Completed', 's-done'], ['On hold', 's-hold']];
+  const REPORTS = ['Published', 'Data pending'];
+  const state = { q: params.get('q') || '', type: params.get('type') || '', status: params.get('status') || '', report: params.get('report') || '', sort: params.get('sort') || 'finish' };
   let all = [], shown = [];
 
   // planned value on a date: interpolate pvCurve, starting from 0 at the project start
@@ -175,9 +181,9 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     return pts[pts.length - 1][1];
   }
   // status: explicit "status" in projects.json wins; otherwise from baseline start/finish against today
-  function statusOf(p, s) {
+  function statusOf(p) {
     if (p.status) return p.status;
-    const st = D(s.start), fi = D(s.finish);
+    const st = D(p.start), fi = D(p.finish);
     if (isFinite(st) && TODAY < st) return 'Not started';
     if (isFinite(fi) && TODAY > fi) return 'Completed';
     return isFinite(st) ? 'In progress' : 'Not started';
@@ -192,10 +198,13 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
       const reg = await getJSON('projects/projects.json');
       all = await Promise.all((reg.projects || []).map(async p => {
         const base = `projects/${encodeURIComponent(p.id)}/`;
-        if (p.placeholder) return { ...p, s: {}, base, type: p.type || 'Other', status: p.status || 'Data pending', pv: 0, planned: 0, qa: null };
-        const [s, v] = await Promise.all([getJSON(base + 'summary.json').catch(() => ({})), getJSON(base + 'validation.json').catch(() => null)]);
-        const pv = pvAt(s, TODAY);
-        return { ...p, s, base, type: p.type || s.type || 'Other', status: statusOf(p, s), pv, planned: s.cost ? pv / s.cost : 0, qa: qaCount(v) };
+        const [s, v] = p.placeholder ? [{}, null] : await Promise.all([getJSON(base + 'summary.json').catch(() => ({})), getJSON(base + 'validation.json').catch(() => null)]);
+        // contract dates / budget from the register; a published schedule's own dates fill any gap
+        const q = { ...p, s, base, type: p.type || s.type || 'Other', start: p.start || s.start, finish: p.finish || s.finish, budget: p.budget ?? s.budget ?? null,
+          report: p.placeholder ? 'Data pending' : 'Published', qa: qaCount(v) };
+        q.status = statusOf(q); q.pv = pvAt(s, TODAY); q.planned = s.cost ? q.pv / s.cost : 0;
+        const st = D(q.start), fi = D(q.finish); q.elapsed = isFinite(st) && fi > st ? Math.max(0, Math.min(1, (TODAY - st) / (fi - st))) : null;
+        return q;
       }));
     } catch (e) { $('#scope').textContent = 'Could not load the project register (projects/projects.json).'; return; }
     for (const p of all) if (!TYPES.includes(p.type)) TYPES.push(p.type);
@@ -210,15 +219,15 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
   }
 
   function render() {
-    chips($('#f-type'), TYPES, 'type'); chips($('#f-status'), STATUSES.map(x => x[0]), 'status');
+    chips($('#f-type'), TYPES, 'type'); chips($('#f-status'), STATUSES.map(x => x[0]), 'status'); chips($('#f-report'), REPORTS, 'report');
     const q = state.q.trim().toLowerCase();
-    const rows = all.filter(p => (!state.type || p.type === state.type) && (!state.status || p.status === state.status)
+    const rows = all.filter(p => (!state.type || p.type === state.type) && (!state.status || p.status === state.status) && (!state.report || p.report === state.report)
       && (!q || `${p.name} ${p.code} ${p.s.location || ''}`.toLowerCase().includes(q)));
-    const by = { name: (a, b) => a.name.localeCompare(b.name), cost: (a, b) => (b.s.cost || 0) - (a.s.cost || 0),
-      planned: (a, b) => b.planned - a.planned, finish: (a, b) => (D(a.s.finish) || Infinity) - (D(b.s.finish) || Infinity) };
+    const by = { name: (a, b) => a.name.localeCompare(b.name), cost: (a, b) => (b.s.cost || 0) - (a.s.cost || 0), budget: (a, b) => (b.budget || 0) - (a.budget || 0),
+      planned: (a, b) => b.planned - a.planned, finish: (a, b) => (D(a.finish) || Infinity) - (D(b.finish) || Infinity) };
     rows.sort(by[state.sort] || by.finish); shown = rows;
     totals(rows); curve(rows); cards(rows);
-    const u = new URLSearchParams(); for (const k of ['q', 'type', 'status']) if (state[k]) u.set(k, state[k]);
+    const u = new URLSearchParams(); for (const k of ['q', 'type', 'status', 'report']) if (state[k]) u.set(k, state[k]);
     if (state.sort !== 'finish') u.set('sort', state.sort); if (params.get('date')) u.set('date', params.get('date'));
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
@@ -227,14 +236,16 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     const sum = k => rows.reduce((a, p) => a + (p.s[k] || 0), 0);
     const cost = sum('cost'), els = sum('elements'), pv = rows.reduce((a, p) => a + p.pv, 0);
     const prog = rows.filter(p => p.status === 'In progress').length;
-    const filtered = rows.length !== all.length, pend = rows.filter(p => p.placeholder).length;
+    const filtered = rows.length !== all.length, pub = rows.filter(p => !p.placeholder);
+    const budget = rows.reduce((a, p) => a + (p.budget || 0), 0), noBudget = rows.filter(p => !p.budget).length;
+    const pubBudget = pub.reduce((a, p) => a + (p.budget || 0), 0), pubCost = pub.filter(p => p.budget).reduce((a, p) => a + (p.s.cost || 0), 0);
     $('#scope').textContent = filtered ? `Totals for the ${rows.length} of ${all.length} projects shown by the filters.` : all.length === 1 ? 'Totals for the 1 registered project.' : `Totals for all ${all.length} registered projects.`;
     const k = (n, l) => `<div class="kpi"><div class="num">${n}</div><span>${l}</span></div>`;
     $('#kpis').innerHTML = [
-      k(nf(rows.length), `Projects · ${prog} in progress${pend ? ` · ${pend} data pending` : ''}`),
-      k(sar(cost), 'Modeled cost (BIM)'),
-      k(`${sar(pv)}<small>${nf(cost ? pv / cost * 100 : 0, 1)}%</small>`, 'Planned value to date'),
-      k(nf(els), `Model elements${pend ? ` · ${rows.length - pend} published` : ''}`),
+      k(`${nf(rows.length)}<small>${pub.length} published</small>`, `Projects · ${prog} in progress`),
+      k(sar(budget), `Budget cost${noBudget ? ` · ${noBudget} without budget` : ''}`),
+      k(`${sar(cost)}${pubBudget ? `<small>${nf(pubCost / pubBudget * 100, 0)}% of budget</small>` : ''}`, `Modeled cost (BIM) · ${nf(els)} elements`),
+      k(`${sar(pv)}<small>${nf(cost ? pv / cost * 100 : 0, 1)}%</small>`, 'Planned value to date (published)'),
       k(`${pct(sum('linkedBoq'), els)}%`, 'Elements linked to BOQ'),
       k(`${pct(sum('linkedP6'), els)}%`, 'Elements linked to P6'),
     ].join('');
@@ -270,24 +281,32 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     g.innerHTML = rows.map(p => p.placeholder ? pending(p) : card(p)).join('');
   }
   // dummy card for a project registered before its model / BOQ / schedule are published
+  function when(p) {
+    const st = D(p.start), fi = D(p.finish);
+    return p.status === 'Not started' && isFinite(st) ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
+      : p.status === 'In progress' && isFinite(fi) ? `${nf(Math.ceil((fi - TODAY) / DAY))} days to finish` : p.status === 'Completed' ? `Finished ${fmt(fi)}` : '';
+  }
+  // card for a project registered before its model / BOQ / schedule are published: contract data only
   function pending(p) {
-    return `<div class="card pend" aria-label="${esc(p.name)} – report in preparation">
+    const cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '', e100 = p.elapsed == null ? 0 : p.elapsed * 100;
+    return `<div class="card pend" aria-label="${esc(p.name)} – BIM report in preparation">
       <div class="thumb"><span class="ph"><svg viewBox="0 0 64 40" width="96" aria-hidden="true"><path d="M6 34h52M12 34V18l10-6 10 6v16M32 34V22h20v12M18 34v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Model not yet published</span>
-        <span class="badge s-pend"><i></i>${esc(p.status)}</span></div>
+        <span class="badge ${cls}"><i></i>${esc(p.status)}</span><span class="badge r s-pend"><i></i>BIM data pending</span></div>
       <div class="body">
         <div><div class="meta">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.type)}</div><h2>${esc(p.name)}</h2></div>
+        <div class="prog"><div class="row"><span>Time elapsed</span><b>${p.elapsed == null ? '–' : nf(e100, 0) + '%'}</b></div>
+          <div class="track grey" role="progressbar" aria-label="Time elapsed" aria-valuenow="${e100.toFixed(0)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${e100}%"></i></div>
+          <div class="row" style="margin-top:6px"><span>${fmt(D(p.start))} → ${fmt(D(p.finish))}</span><span>${esc(when(p))}</span></div></div>
         <dl class="figs">
-          <div><dt>IFC models</dt><dd>Pending</dd></div><div><dt>BOQ budget cost</dt><dd>Pending</dd></div>
-          <div><dt>P6 baseline</dt><dd>Pending</dd></div><div><dt>Planned progress</dt><dd>–</dd></div>
+          <div><dt>Budget cost</dt><dd class="v">${p.budget ? sar(p.budget) : '–'}</dd></div><div><dt>IFC models</dt><dd>Pending</dd></div>
+          <div><dt>BOQ link</dt><dd>Pending</dd></div><div><dt>P6 baseline</dt><dd>Pending</dd></div>
         </dl>
-        <div class="foot"><div><span>Registered ${fmt(D(p.updated))}</span></div><span class="soon">Report in preparation</span></div>
+        <div class="foot"><div><span>Planned progress follows the P6 link</span></div><span class="soon">Report in preparation</span></div>
       </div></div>`;
   }
   function card(p) {
     {
-      const s = p.s, n = s.elements || 0, st = D(s.start), fi = D(s.finish), cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
-      const when = p.status === 'Not started' && isFinite(st) ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
-        : p.status === 'In progress' && isFinite(fi) ? `${Math.ceil((fi - TODAY) / DAY)} days to finish` : p.status === 'Completed' ? `Finished ${fmt(fi)}` : '';
+      const s = p.s, n = s.elements || 0, st = D(p.start), fi = D(p.finish), cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
       const p100 = Math.max(0, Math.min(100, p.planned * 100));
       return `<a class="card" href="viewer/?project=${encodeURIComponent(p.id)}" aria-label="Open report: ${esc(p.name)}">
         <div class="thumb"><span class="ph">No preview</span><img src="${p.base}thumb.jpg" alt="" loading="lazy" onerror="this.remove()">
@@ -296,10 +315,12 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
           <div><div class="meta">${esc(p.code)} · ${esc(p.type)}${s.location ? ' · ' + esc(s.location) : ''}</div><h2>${esc(p.name)}</h2></div>
           <div class="prog"><div class="row"><span>Planned progress</span><b>${nf(p100, 1)}%</b></div>
             <div class="track" role="progressbar" aria-label="Planned progress" aria-valuenow="${p100.toFixed(1)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p100}%"></i></div>
-            <div class="row" style="margin-top:6px"><span>${fmt(st)} → ${fmt(fi)}</span><span>${esc(when)}</span></div></div>
+            <div class="row" style="margin-top:6px"><span>${fmt(st)} → ${fmt(fi)}</span><span>${esc(when(p))}</span></div></div>
           <dl class="figs">
-            <div><dt>Modeled cost</dt><dd>${s.cost ? sar(s.cost) : '–'}</dd></div>
+            <div><dt>Budget cost</dt><dd>${p.budget ? sar(p.budget) : '–'}</dd></div>
+            <div><dt>Modeled cost${p.budget && s.cost ? ` · ${nf(s.cost / p.budget * 100, 0)}% of budget` : ''}</dt><dd>${s.cost ? sar(s.cost) : '–'}</dd></div>
             <div><dt>Planned value to date</dt><dd>${s.cost ? sar(p.pv) : '–'}</dd></div>
+            <div><dt>Time elapsed</dt><dd>${p.elapsed == null ? '–' : nf(p.elapsed * 100, 0) + '%'}</dd></div>
             <div><dt>Elements · BOQ linked</dt><dd>${nf(n)} · ${pct(s.linkedBoq, n)}%</dd></div>
             <div><dt>Activities · P6 linked</dt><dd>${nf(s.activities)} · ${pct(s.linkedP6, n)}%</dd></div>
           </dl>
@@ -311,7 +332,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 
   document.addEventListener('click', e => {
     const c = e.target.closest('.chip[data-k]'); if (c) { state[c.dataset.k] = c.dataset.v; render(); return; }
-    if (e.target.id === 'clear') { Object.assign(state, { q: '', type: '', status: '' }); $('#q').value = ''; render(); }
+    if (e.target.id === 'clear') { Object.assign(state, { q: '', type: '', status: '', report: '' }); $('#q').value = ''; render(); }
   });
   $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });

@@ -27,84 +27,111 @@
   },
   {
    "id": "tathleeth-pv-bsp",
-   "code": "",
+   "code": "00100658",
    "name": "Construction of a New Substation for Tathleeth-PV 380/33 kV BSP (SOA)",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-02-18",
+   "finish": "2028-02-18",
+   "budget": 373234869
   },
   {
    "id": "cultural-oasis",
-   "code": "",
+   "code": "00100651",
    "name": "Construction of New 132 kV Cultural Oasis Substation",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2025-11-17",
+   "finish": "2029-10-17",
+   "budget": 253011127
   },
   {
    "id": "mowaih-2-pv-bsp",
-   "code": "",
+   "code": "00100649",
    "name": "Construction of New 380/33 kV Mowaih-2 PV BSP under Renewable Energy Power",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2025-11-04",
+   "finish": "2027-11-04",
+   "budget": 545482869
   },
   {
    "id": "king-abdulaziz-road-3",
-   "code": "",
+   "code": "00100654",
    "name": "Construction of New 110/13.8 kV King Abdulaziz Road-3 Substation in Makkah (Substation Scope)",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-01-12",
+   "finish": "2027-07-12",
+   "budget": 139702893
   },
   {
    "id": "al-noor",
-   "code": "",
+   "code": "00100655",
    "name": "Construction of Al Noor 110/13.8 kV Substation in Makkah",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-01-12",
+   "finish": "2027-12-12",
+   "budget": 92500645.45
   },
   {
    "id": "al-khushaybi-pp13-expansion",
-   "code": "",
+   "code": "00100657",
    "name": "Expansion at Al-Khushaybi PV BSP #9074 and at PP13 BSP #9040",
    "type": "MV/HV Substation",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-02-26",
+   "finish": "2028-01-26",
+   "budget": 335066511.84
   },
   {
    "id": "ghazalan-3-ohtl",
-   "code": "",
+   "code": "00910004",
    "name": "Ghazalan-3 OHTL",
    "type": "OHTL",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-01-15",
+   "finish": "2027-07-14",
+   "budget": 362588765.97
   },
   {
    "id": "tathleeth-pv-ohtl",
-   "code": "",
+   "code": "00910013",
    "name": "Connection of a New Substation for Tathleeth-PV 380/33 kV BSP to Al-Qirah Wind & NJR PV (SOA)",
    "type": "OHTL",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-02-18",
+   "finish": "2028-01-18",
+   "budget": 92213782
   },
   {
    "id": "al-khushaybi-pp13-ohtl",
-   "code": "",
+   "code": "00910014",
    "name": "Construction of New 380 kV Double Circuit OHTL from Al-Khushaybi PV #9074 up to PP13 #9040",
    "type": "OHTL",
    "models": [],
    "placeholder": true,
-   "updated": "2026-12-08"
+   "updated": "2026-12-08",
+   "start": "2026-02-26",
+   "finish": "2028-01-26",
+   "budget": 731695488.15
   }
  ]
 }
