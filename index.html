@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Algihaz BIM – Project portfolio</title>
+<title>Algihaz Contracting Company – Projects portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -32,15 +32,22 @@ header .band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-c
 .eyebrow{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
 header h1{font-size:clamp(28px,3.4vw,40px);margin-top:4px}
 header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.brand{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
+.brand .logo{display:block;height:clamp(64px,7vw,92px);width:auto}
+.brand>div{padding-left:28px;border-left:1px solid var(--rule)}
+@media(max-width:640px){.brand>div{padding-left:0;border-left:0}}
 .asof{font-size:13px;color:var(--mute);text-align:right}
 .asof b{color:var(--ink);font-weight:600}
 </style>
 <header class="top">
   <div class="band">
-    <div>
-      <div class="eyebrow">Algihaz Holding · BIM Department</div>
-      <h1>Project portfolio</h1>
+    <div class="brand">
+      <picture><source srcset="assets/algihaz-logo-dark.png" media="(prefers-color-scheme: dark)"><img class="logo" src="assets/algihaz-logo.png" width="416" height="200" alt="Algihaz Contracting"></picture>
+      <div>
+      <div class="eyebrow">Algihaz Contracting Company · BIM Department</div>
+      <h1>Projects portfolio</h1>
       <p>3D / 4D / 5D reports for every project, with the federated model linked to its BOQ cost and P6 schedule.</p>
+      </div>
     </div>
     <div class="asof" id="asof">&nbsp;</div>
   </div>
