@@ -130,6 +130,13 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .foot>div{flex:1 1 auto}.foot>div span{display:block}
 .foot .open{flex:none;color:var(--pru);font-weight:600;font-size:14px;white-space:nowrap}
 .qa{color:var(--amb)}
+.card.pend{border-style:dashed;background:transparent}
+.card.pend:hover{transform:none;box-shadow:none;border-color:var(--rule)}
+.card.pend .thumb{background:var(--soft)}
+.card.pend .ph{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.card.pend .figs dd{color:var(--mute);font-weight:500}
+.s-pend i{background:transparent;border:1.5px solid var(--mute)}
+.foot .soon{color:var(--mute);font-weight:600;white-space:nowrap}
 .empty{grid-column:1/-1;color:var(--mute);padding:40px 0;text-align:center}
 .empty button{margin-top:10px}
 </style>
@@ -154,7 +161,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 
   // Standard project types of the company scope are always offered as filters, plus any other type found.
   const TYPES = ['MV/HV Substation', 'OHTL', 'Underground Cables'];
-  const STATUSES = [['Not started', ''], ['In progress', 's-prog'], ['Completed', 's-done'], ['On hold', 's-hold']];
+  const STATUSES = [['Data pending', 's-pend'], ['Not started', ''], ['In progress', 's-prog'], ['Completed', 's-done'], ['On hold', 's-hold']];
   const state = { q: params.get('q') || '', type: params.get('type') || '', status: params.get('status') || '', sort: params.get('sort') || 'finish' };
   let all = [], shown = [];
 
@@ -185,6 +192,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
       const reg = await getJSON('projects/projects.json');
       all = await Promise.all((reg.projects || []).map(async p => {
         const base = `projects/${encodeURIComponent(p.id)}/`;
+        if (p.placeholder) return { ...p, s: {}, base, type: p.type || 'Other', status: p.status || 'Data pending', pv: 0, planned: 0, qa: null };
         const [s, v] = await Promise.all([getJSON(base + 'summary.json').catch(() => ({})), getJSON(base + 'validation.json').catch(() => null)]);
         const pv = pvAt(s, TODAY);
         return { ...p, s, base, type: p.type || s.type || 'Other', status: statusOf(p, s), pv, planned: s.cost ? pv / s.cost : 0, qa: qaCount(v) };
@@ -219,14 +227,14 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     const sum = k => rows.reduce((a, p) => a + (p.s[k] || 0), 0);
     const cost = sum('cost'), els = sum('elements'), pv = rows.reduce((a, p) => a + p.pv, 0);
     const prog = rows.filter(p => p.status === 'In progress').length;
-    const filtered = rows.length !== all.length;
-    $('#scope').textContent = filtered ? `Totals for the ${rows.length} of ${all.length} projects shown by the filters.` : all.length === 1 ? 'Totals for the 1 published project.' : `Totals for all ${all.length} published projects.`;
+    const filtered = rows.length !== all.length, pend = rows.filter(p => p.placeholder).length;
+    $('#scope').textContent = filtered ? `Totals for the ${rows.length} of ${all.length} projects shown by the filters.` : all.length === 1 ? 'Totals for the 1 registered project.' : `Totals for all ${all.length} registered projects.`;
     const k = (n, l) => `<div class="kpi"><div class="num">${n}</div><span>${l}</span></div>`;
     $('#kpis').innerHTML = [
-      k(nf(rows.length), `Projects · ${prog} in progress`),
+      k(nf(rows.length), `Projects · ${prog} in progress${pend ? ` · ${pend} data pending` : ''}`),
       k(sar(cost), 'Modeled cost (BIM)'),
       k(`${sar(pv)}<small>${nf(cost ? pv / cost * 100 : 0, 1)}%</small>`, 'Planned value to date'),
-      k(nf(els), 'Model elements'),
+      k(nf(els), `Model elements${pend ? ` · ${rows.length - pend} published` : ''}`),
       k(`${pct(sum('linkedBoq'), els)}%`, 'Elements linked to BOQ'),
       k(`${pct(sum('linkedP6'), els)}%`, 'Elements linked to P6'),
     ].join('');
@@ -259,7 +267,24 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     const g = $('#grid');
     if (!all.length) { g.innerHTML = '<p class="empty">No projects published yet.</p>'; return; }
     if (!rows.length) { g.innerHTML = '<div class="empty">No projects match these filters.<br><button class="chip" type="button" id="clear">Clear filters</button></div>'; return; }
-    g.innerHTML = rows.map(p => {
+    g.innerHTML = rows.map(p => p.placeholder ? pending(p) : card(p)).join('');
+  }
+  // dummy card for a project registered before its model / BOQ / schedule are published
+  function pending(p) {
+    return `<div class="card pend" aria-label="${esc(p.name)} – report in preparation">
+      <div class="thumb"><span class="ph"><svg viewBox="0 0 64 40" width="96" aria-hidden="true"><path d="M6 34h52M12 34V18l10-6 10 6v16M32 34V22h20v12M18 34v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Model not yet published</span>
+        <span class="badge s-pend"><i></i>${esc(p.status)}</span></div>
+      <div class="body">
+        <div><div class="meta">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.type)}</div><h2>${esc(p.name)}</h2></div>
+        <dl class="figs">
+          <div><dt>IFC models</dt><dd>Pending</dd></div><div><dt>BOQ budget cost</dt><dd>Pending</dd></div>
+          <div><dt>P6 baseline</dt><dd>Pending</dd></div><div><dt>Planned progress</dt><dd>–</dd></div>
+        </dl>
+        <div class="foot"><div><span>Registered ${fmt(D(p.updated))}</span></div><span class="soon">Report in preparation</span></div>
+      </div></div>`;
+  }
+  function card(p) {
+    {
       const s = p.s, n = s.elements || 0, st = D(s.start), fi = D(s.finish), cls = (STATUSES.find(x => x[0] === p.status) || [])[1] || '';
       const when = p.status === 'Not started' && isFinite(st) ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
         : p.status === 'In progress' && isFinite(fi) ? `${Math.ceil((fi - TODAY) / DAY)} days to finish` : p.status === 'Completed' ? `Finished ${fmt(fi)}` : '';
@@ -281,7 +306,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
           <div class="models">${(p.models || s.models || []).map(m => `<span>${esc(m.name)}</span>`).join('')}</div>
           <div class="foot"><div><span>${esc(s.schedule || 'Schedule')} · data date ${fmt(D(s.dataDate))}</span>${p.qa ? `<span class="qa">${nf(p.qa)} elements to fix in the model</span>` : ''}</div><span class="open">Open report ›</span></div>
         </div></a>`;
-    }).join('');
+    }
   }
 
   document.addEventListener('click', e => {
