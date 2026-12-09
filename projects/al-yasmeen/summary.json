@@ -4,7 +4,7 @@
  "name": "Al Yasmeen 110/13.8 kV Substation",
  "type": "MV/HV Substation",
  "location": null,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "schedule": "P6 baseline R00",
  "dataDate": "2026-02-12",
  "start": "2026-07-06",
@@ -117,5 +117,12 @@
    "2027-07-01",
    73507896
   ]
- ]
+ ],
+ "projectManager": "Eng. Ahmed Awad",
+ "awardDate": "2026-01-25",
+ "contractDate": "2026-02-12",
+ "budget": 91904875.53,
+ "p6Start": "2026-02-12",
+ "p6Finish": "2028-01-12",
+ "completionDays": 700
 }

@@ -1,32 +1,6 @@
 {
  "projects": [
   {
-   "id": "al-yasmeen",
-   "code": "00100656",
-   "name": "Al Yasmeen 110/13.8 kV Substation",
-   "type": "MV/HV Substation",
-   "models": [
-    {
-     "tag": "STR",
-     "name": "Structural"
-    },
-    {
-     "tag": "ELE",
-     "name": "Electrical"
-    },
-    {
-     "tag": "MEC",
-     "name": "Mechanical"
-    },
-    {
-     "tag": "SITE",
-     "name": "Site works"
-    }
-   ],
-   "updated": "2026-12-08",
-   "budget": 91904875.53
-  },
-  {
    "id": "tathleeth-pv-bsp",
    "code": "00100658",
    "name": "Construction of a New Substation for Tathleeth-PV 380/33 kV BSP (SOA)",
@@ -133,6 +107,35 @@
    "start": "2026-02-26",
    "finish": "2028-01-26",
    "budget": 731695488.15
+  },
+  {
+   "id": "al-yasmeen",
+   "code": "00100656",
+   "name": "Al Yasmeen 110/13.8 kV Substation",
+   "type": "MV/HV Substation",
+   "models": [
+    {
+     "tag": "STR",
+     "name": "Structural"
+    },
+    {
+     "tag": "ELE",
+     "name": "Electrical"
+    },
+    {
+     "tag": "MEC",
+     "name": "Mechanical"
+    },
+    {
+     "tag": "SITE",
+     "name": "Site works"
+    }
+   ],
+   "updated": "2026-12-09",
+   "budget": 91904875.53,
+   "projectManager": "Eng. Ahmed Awad",
+   "awardDate": "2026-01-25",
+   "contractDate": "2026-02-12"
   }
  ]
 }
