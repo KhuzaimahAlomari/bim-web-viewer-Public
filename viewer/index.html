@@ -147,7 +147,8 @@ button{font:inherit;color:inherit}
   </div>
 
 <style>
-.cards{overflow:auto;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));align-content:start}
+.cards{overflow:auto;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(max(310px,calc(50% - 1px)),1fr));align-content:start}
+#trades{max-height:300px;overflow:auto;padding-right:4px}
 .cards>.card{border-right:1px solid var(--rule)}.chwrap{display:contents}
 .rsz{cursor:col-resize;background:var(--rule);position:relative;touch-action:none}.rsz::after{content:"";position:absolute;left:1px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:2px;background:var(--mute);opacity:.5}
 .rsz:hover,.rsz:focus-visible,.rsz.on{background:var(--pru)}.rsz:hover::after,.rsz.on::after{background:#fff;opacity:.9}
@@ -182,10 +183,7 @@ button{font:inherit;color:inherit}
     <div class="cbar"><span>Report</span><button id="cwbtn" aria-label="Widen the report column"><svg viewBox="0 0 16 16"><path d="M6 3L1 8l5 5M10 3l5 5-5 5"/></svg><span>Expand</span></button></div>
     <div class="card"><h2>Project information</h2><div class="pinfo" id="pinfo"></div></div>
     <div class="card"><h2>Models</h2><p class="cap">Tap a discipline to show or hide it</p><div id="models"></div></div>
-    <div class="card"><h2>Planned value to date</h2><p class="cap">Cost of modeled elements, spread across each activity's baseline dates</p>
-      <div class="fig-n" id="pv">–</div><div id="scurve"><svg></svg></div></div>
     <div class="card"><h2>Modeled cost by trade</h2><p class="cap">Tap a trade to isolate it in the model</p><div id="trades"></div></div>
-    <div class="grph">Cost &amp; resources</div>
     <div id="chlist" class="chwrap"></div>
   </aside>
 </main>
@@ -239,6 +237,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=d132b5cfd0"></script>
+<script type="module" src="app.js?v=758af5d641"></script>
 </body>
 </html>
