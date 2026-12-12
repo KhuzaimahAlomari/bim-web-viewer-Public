@@ -31,15 +31,11 @@ button{font:inherit;color:inherit}
 .top h1{font-size:clamp(20px,2.2vw,28px);text-wrap:balance}
 .sub{color:var(--mute);font-size:13px;margin-top:4px}
 .back{display:inline-block;font-size:12.5px;color:var(--pru);text-decoration:none;margin-bottom:4px}.back:hover{text-decoration:underline}
-.kpis{display:flex;flex-wrap:wrap;gap:6px 26px}
-.kpi{flex:none}.kpi b{display:block;font:600 20px/1.1 Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi span{color:var(--mute);font-size:12px}
 </style>
 <div class="app">
 <header class="top">
   <div><a class="back" id="back" href="../">‹ All projects</a><h1 id="ptitle">Loading project…</h1>
   <div class="sub" id="psub">&nbsp;</div></div>
-  <div class="kpis" id="kpis"><div class="kpi"><b>Loading…</b><span>model, BOQ and schedule</span></div></div>
 </header>
 
 <style>
@@ -93,7 +89,7 @@ button{font:inherit;color:inherit}
       </div>
     </div>
     <div class="seg" role="group" aria-label="Colour by">
-      <button data-cm="status" aria-pressed="true">4D status</button><button data-cm="trade" aria-pressed="false">Trade</button><button data-cm="material" aria-pressed="false">Material</button>
+      <button data-cm="status" aria-pressed="true">4D status</button><button data-cm="trade" aria-pressed="false">Trade</button><button data-cm="material" aria-pressed="false">3D View</button>
     </div>
     <div class="secp" id="secpanel" hidden>
       <div class="sech"><b>Section box</b><button class="x" id="secclose" aria-label="Close section box">×</button></div>
@@ -109,6 +105,8 @@ button{font:inherit;color:inherit}
 .cards{border-left:1px solid var(--rule);overflow:auto;background:var(--panel);display:flex;flex-direction:column}
 .card{padding:16px 18px;border-bottom:1px solid var(--rule)}
 .card h2{font-size:17px;margin-bottom:4px}
+.pinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:10px}.pi span{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}.pi b{display:block;font:600 18px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.pi small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}.pi:first-child,.pi:nth-child(4),.pi:last-child{grid-column:1/3}
+.card .lab{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:6px 0 2px}
 .card .cap{color:var(--mute);font-size:12px;margin:0 0 10px}
 .fig-n{font-size:32px;font-variant-numeric:tabular-nums}
 .fig-n small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
@@ -128,6 +126,7 @@ button{font:inherit;color:inherit}
 </style>
   <button class="cardtoggle" id="cardtoggle" aria-expanded="false">Cards</button>
   <aside class="cards" id="cards" aria-label="Report cards">
+    <div class="card"><h2>Project information</h2><div class="pinfo" id="pinfo"></div></div>
     <div class="card"><h2>Models</h2><p class="cap">Tap a discipline to show or hide it</p><div id="models"></div></div>
     <div class="card"><h2>Planned value to date</h2><p class="cap">Cost of modeled elements, spread across each activity's baseline dates</p>
       <div class="fig-n" id="pv">–</div><div id="scurve"><svg></svg></div></div>
@@ -149,7 +148,7 @@ button{font:inherit;color:inherit}
 input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor:pointer}
 .date{text-align:right;min-width:150px}
 .date b{display:block;font:600 22px/1.1 Literata,Georgia,serif;white-space:nowrap}
-.legend{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute)}
+.legend:empty{display:none}.legend{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--mute)}
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 @media(max-width:600px){.tl{grid-template-columns:auto minmax(0,1fr)}.date{grid-column:1/3;text-align:left;display:flex;gap:10px;align-items:baseline}.legend{grid-column:1/3}.ticks .m{display:none}}
 </style>
@@ -171,8 +170,8 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 .bub dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;padding:10px 14px}
 .bub dt{color:var(--mute)}.bub dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bub .big{display:flex;gap:16px;padding:10px 14px 0}
-.bub .big div b{display:block;font:600 20px/1.1 Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bub .big div span{font-size:11.5px;color:var(--mute)}
+.bub .big div span{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}
+.bub .big div b{display:block;font:600 20px/1.15 Literata,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bub .sec{padding:8px 14px 0;font-size:11.5px;color:var(--mute);font-weight:600;border-top:1px solid var(--rule);margin-top:4px}
 .bub .desc{padding:4px 14px 0;color:var(--mute)}
 .bub details{border-top:1px solid var(--rule);padding:8px 14px}.bub summary{cursor:pointer;color:var(--pru);font-weight:500}
@@ -182,7 +181,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 #b1{--k:var(--car)}#b2{--k:var(--pru)}
 .mtabs{display:none}
 @media(max-width:700px){.bub{left:8px!important;right:8px;width:auto;top:auto!important;bottom:8px;max-height:52%}.bub header{cursor:default;flex-wrap:wrap}.mtabs{display:flex;gap:4px;width:100%;order:-1}.mtabs button{flex:1;height:34px;border:1px solid var(--rule);background:none;border-radius:7px;font-size:12.5px;cursor:pointer}.mtabs button[aria-pressed=true]{background:var(--soft);font-weight:600}.stage[data-tab=b2] #b1,.stage:not([data-tab=b2]) #b2{display:none!important}}
-@media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}.kpis{flex-wrap:nowrap;overflow-x:auto;gap:18px}.kpi b{font-size:16px}.kpi span{font-size:11px;white-space:nowrap}}
+@media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script type="module" src="app.js"></script>
 </body>
