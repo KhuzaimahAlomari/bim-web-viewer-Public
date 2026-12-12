@@ -9,9 +9,9 @@
 <style>
 /* VOICE: a portfolio board for management — calm, factual, every figure labelled.
    IDEA: the project register on the site office wall, grown into a board: one card per project, open the report from it.
-   PICTURE: each project's own model render on its card; budget cost and cut-off date in the header.
+   PICTURE: each project's own model render on its card; cut-off date in the header.
    COLOUR and TYPE: same plate as the viewer — white, ink #10131a, prussian for schedule/cost; Literata figures, Inter labels.
-   LAYOUT: title strip (logo, title, budget cost, cut-off date) → filter bar → card grid. Budget follows the filters. */
+   LAYOUT: title strip (logo, title, cut-off date) → filter bar → card grid. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#e2e5ea,#252a33);--soft:light-dark(#f5f6f8,#1a1f28);--panel:light-dark(#ffffff,#141820);--pru:light-dark(#0b4f8a,#5aa2e6);--grn:light-dark(#1d7a46,#4cc38a);--amb:light-dark(#9a6200,#e6a940);--shadow:light-dark(0 6px 24px rgba(16,19,26,.10),0 6px 24px rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,8 +38,8 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 @media(max-width:640px){.brand>div{padding-left:0;border-left:0}}
 .asof{display:flex;gap:12px 40px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
 .asof div{display:flex;flex-direction:column}
-.asof .num{font-size:clamp(22px,2.2vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
-.asof span+span{color:var(--mute);font-size:12.5px;margin-top:4px}
+.asof .num{font-size:clamp(26px,2.8vw,34px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.asof .lbl{color:var(--mute);font:600 18px Inter,system-ui,sans-serif;margin-bottom:6px}
 @media(max-width:640px){.asof{justify-content:flex-start;text-align:left}}
 </style>
 <header class="top">
@@ -198,11 +198,9 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
 
-  // header figures: budget cost of the projects shown, and the cut-off date of the progress figures
+  // header: cut-off date of the progress figures
   function totals(rows) {
-    const budget = rows.reduce((a, p) => a + (p.budget || 0), 0);
-    $('#asof').innerHTML = `<div><span class="num">${sar(budget)}</span><span>Budget cost${rows.length !== all.length ? ` · ${rows.length} of ${all.length} projects` : ''}</span></div>
-      <div><span class="num">${fmt(CUTOFF)}</span><span>Cut-off date</span></div>`;
+    $('#asof').innerHTML = `<div><span class="lbl">Cut-off date</span><span class="num">${fmt(CUTOFF)}</span></div>`;
   }
   function cards(rows) {
     const g = $('#grid');
