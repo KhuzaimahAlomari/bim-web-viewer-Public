@@ -11,13 +11,13 @@
    "actLinked": 1124
   },
   "ELE": {
-   "elements": 3777,
+   "elements": 8150,
    "noRef": 21,
-   "refNA": 1290,
-   "refLinked": 2142,
-   "refViaParent": 204,
+   "refNA": 2649,
+   "refLinked": 5480,
+   "refViaParent": 2925,
    "noAct": 0,
-   "actLinked": 3625
+   "actLinked": 7998
   },
   "MEC": {
    "elements": 2116,
@@ -41,27 +41,7 @@
  "unmatchedRefs": [
   [
    "N/A",
-   1290
-  ],
-  [
-   "E.25.1",
-   274
-  ],
-  [
-   "E.25.9.3",
-   23
-  ],
-  [
-   "E.25.9.4",
-   14
-  ],
-  [
-   "E.25.9.2",
-   9
-  ],
-  [
-   "E.25.9.1",
-   4
+   2649
   ]
  ],
  "unmatchedActs": [
@@ -74,5 +54,11 @@
    2
   ]
  ],
- "rateDiffersFromBoq": 1642
+ "rateDiffersFromBoq": 2258,
+ "noQuantity": {
+  "STR": 0,
+  "ELE": 2649,
+  "MEC": 0,
+  "SITE": 0
+ }
 }
