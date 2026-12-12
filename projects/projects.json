@@ -10,7 +10,14 @@
    "updated": "2026-12-08",
    "start": "2026-02-18",
    "finish": "2028-02-18",
-   "budget": 373234869
+   "budget": 373234869,
+   "status": "Live",
+   "planned": 0.2606,
+   "actual": 0.2362,
+   "spi": 0.91,
+   "projectManager": "Darvesh Mohideen",
+   "awardDate": "2026-01-29",
+   "contractDate": "2026-02-18"
   },
   {
    "id": "cultural-oasis",
@@ -22,7 +29,14 @@
    "updated": "2026-12-08",
    "start": "2025-11-17",
    "finish": "2029-10-17",
-   "budget": 253011127
+   "budget": 253011127,
+   "status": "Live",
+   "planned": 0.3446,
+   "actual": 0.3157,
+   "spi": 0.92,
+   "projectManager": "Ahmed Elewa",
+   "awardDate": "2025-10-29",
+   "contractDate": "2025-12-11"
   },
   {
    "id": "mowaih-2-pv-bsp",
@@ -34,7 +48,14 @@
    "updated": "2026-12-08",
    "start": "2025-11-04",
    "finish": "2027-11-04",
-   "budget": 545482869
+   "budget": 545482869,
+   "status": "Live",
+   "planned": 0.443,
+   "actual": 0.3405,
+   "spi": 0.77,
+   "projectManager": "Ahmad Alawneh",
+   "awardDate": "2025-10-20",
+   "contractDate": "2025-11-04"
   },
   {
    "id": "king-abdulaziz-road-3",
@@ -46,7 +67,14 @@
    "updated": "2026-12-08",
    "start": "2026-01-12",
    "finish": "2027-07-12",
-   "budget": 139702893
+   "budget": 139702893,
+   "status": "Live",
+   "planned": 0.2978,
+   "actual": 0.2436,
+   "spi": 0.82,
+   "projectManager": "Mohammed Salem Baqadeem",
+   "awardDate": "2025-12-28",
+   "contractDate": "2026-01-12"
   },
   {
    "id": "al-noor",
@@ -58,7 +86,14 @@
    "updated": "2026-12-08",
    "start": "2026-01-12",
    "finish": "2027-12-12",
-   "budget": 92500645.45
+   "budget": 92500645.45,
+   "status": "Live",
+   "planned": 0.33,
+   "actual": 0.1803,
+   "spi": 0.55,
+   "projectManager": "Tabraiz Ahmed Bashir",
+   "awardDate": "2026-01-01",
+   "contractDate": "2026-01-12"
   },
   {
    "id": "al-khushaybi-pp13-expansion",
@@ -70,7 +105,14 @@
    "updated": "2026-12-08",
    "start": "2026-02-26",
    "finish": "2028-01-26",
-   "budget": 335066511.84
+   "budget": 335066511.84,
+   "status": "Live",
+   "planned": 0.3767,
+   "actual": 0.2357,
+   "spi": 0.63,
+   "projectManager": "md.kashif@algihaz.com",
+   "awardDate": "2026-01-29",
+   "contractDate": "2026-02-26"
   },
   {
    "id": "ghazalan-3-ohtl",
@@ -82,7 +124,14 @@
    "updated": "2026-12-08",
    "start": "2026-01-15",
    "finish": "2027-07-14",
-   "budget": 362588765.97
+   "budget": 362588765.97,
+   "status": "Live",
+   "planned": 0.8237,
+   "actual": 0.4242,
+   "spi": 0.52,
+   "projectManager": "Shahir Shaikh",
+   "awardDate": "2025-12-24",
+   "contractDate": "2026-01-15"
   },
   {
    "id": "tathleeth-pv-ohtl",
@@ -94,7 +143,14 @@
    "updated": "2026-12-08",
    "start": "2026-02-18",
    "finish": "2028-01-18",
-   "budget": 92213782
+   "budget": 92213782,
+   "status": "Live",
+   "planned": 0.4519,
+   "actual": 0.3549,
+   "spi": 0.79,
+   "projectManager": "Baki Molla",
+   "awardDate": "2026-01-29",
+   "contractDate": "2026-02-18"
   },
   {
    "id": "al-khushaybi-pp13-ohtl",
@@ -106,7 +162,14 @@
    "updated": "2026-12-08",
    "start": "2026-02-26",
    "finish": "2028-01-26",
-   "budget": 731695488.15
+   "budget": 731695488.15,
+   "status": "In Progress",
+   "planned": 0.619,
+   "actual": 0.2685,
+   "spi": 0.43,
+   "projectManager": "Muhammad Nadeem Hussain",
+   "awardDate": "2026-02-01",
+   "contractDate": "2026-02-26"
   },
   {
    "id": "al-yasmeen",
@@ -135,7 +198,13 @@
    "budget": 91904875.53,
    "projectManager": "Eng. Ahmed Awad",
    "awardDate": "2026-01-25",
-   "contractDate": "2026-02-12"
+   "contractDate": "2026-02-12",
+   "status": "Live",
+   "planned": 0.2073,
+   "actual": 0.2222,
+   "spi": 1.07,
+   "start": "2026-02-12",
+   "finish": "2028-04-25"
   }
  ]
 }

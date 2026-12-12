@@ -9,9 +9,9 @@
 <style>
 /* VOICE: a portfolio board for management — calm, factual, every figure labelled.
    IDEA: the project register on the site office wall, grown into a board: one card per project, open the report from it.
-   PICTURE: each project's own model render on its card; portfolio totals and the combined planned-value curve above.
+   PICTURE: each project's own model render on its card; budget cost and cut-off date in the header.
    COLOUR and TYPE: same plate as the viewer — white, ink #10131a, prussian for schedule/cost; Literata figures, Inter labels.
-   LAYOUT: title strip → portfolio totals + S-curve → filter bar → card grid. Totals follow the filters. */
+   LAYOUT: title strip (logo, title, budget cost, cut-off date) → filter bar → card grid. Budget follows the filters. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#e2e5ea,#252a33);--soft:light-dark(#f5f6f8,#1a1f28);--panel:light-dark(#ffffff,#141820);--pru:light-dark(#0b4f8a,#5aa2e6);--grn:light-dark(#1d7a46,#4cc38a);--amb:light-dark(#9a6200,#e6a940);--shadow:light-dark(0 6px 24px rgba(16,19,26,.10),0 6px 24px rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -36,48 +36,23 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .brand .logo{display:block;height:clamp(64px,7vw,92px);width:auto}
 .brand>div{padding-left:28px;border-left:1px solid var(--rule)}
 @media(max-width:640px){.brand>div{padding-left:0;border-left:0}}
-.asof{font-size:13px;color:var(--mute);text-align:right}
-.asof b{color:var(--ink);font-weight:600}
+.asof{display:flex;gap:12px 40px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.asof div{display:flex;flex-direction:column}
+.asof .num{font-size:clamp(22px,2.2vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.asof span+span{color:var(--mute);font-size:12.5px;margin-top:4px}
+@media(max-width:640px){.asof{justify-content:flex-start;text-align:left}}
 </style>
 <header class="top">
   <div class="band">
     <div class="brand">
       <picture><source srcset="assets/algihaz-logo-dark.png" media="(prefers-color-scheme: dark)"><img class="logo" src="assets/algihaz-logo.png" width="416" height="200" alt="Algihaz Contracting"></picture>
       <div>
-      <div class="eyebrow">Algihaz Contracting Company · BIM Department</div>
       <h1>Projects portfolio</h1>
-      <p>3D / 4D / 5D reports for every project, with the federated model linked to its BOQ cost and P6 schedule.</p>
       </div>
     </div>
     <div class="asof" id="asof">&nbsp;</div>
   </div>
 </header>
-
-<style>
-.totals{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 40px;align-items:stretch;padding-bottom:8px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;align-content:start}
-.kpi .num{font-size:clamp(22px,2.2vw,28px);font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi span{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
-.kpi small{color:var(--mute);font:500 13px Inter,system-ui,sans-serif;margin-left:4px}
-.curve{border:1px solid var(--rule);border-radius:12px;padding:14px 16px 8px;display:flex;flex-direction:column;min-height:190px}
-.curve h2{font:600 13px Inter,system-ui,sans-serif;color:var(--mute)}
-.curve svg{flex:1;width:100%;min-height:140px;display:block;overflow:visible}
-.curve text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
-.scope{font-size:13px;color:var(--mute);margin:0 0 14px}
-@media(max-width:900px){.totals{grid-template-columns:1fr}}
-@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="band" aria-labelledby="tot-h">
-  <h2 id="tot-h" class="vh">Portfolio totals</h2>
-  <p class="scope" id="scope">Loading projects…</p>
-  <div class="totals">
-    <div class="kpis" id="kpis"></div>
-    <figure class="curve" style="margin:0">
-      <h2 id="curve-h">Planned value – combined S-curve of published reports</h2>
-      <svg id="curve" role="img" aria-labelledby="curve-h"></svg>
-    </figure>
-  </div>
-</section>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -104,8 +79,9 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
       <select class="sort" id="sort">
         <option value="finish">Finish date</option>
         <option value="budget">Budget cost</option>
-        <option value="cost">Modeled cost</option>
         <option value="planned">Planned progress</option>
+        <option value="actual">Actual progress</option>
+        <option value="spi">SPI (lowest first)</option>
         <option value="name">Name</option>
       </select>
     </label>
@@ -138,7 +114,8 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .track.act i{background:var(--grn)}
 .prog .delay{padding-top:8px;border-top:1px solid var(--rule)}
 .prog .dates{margin-top:8px}
-.prog b.late{color:light-dark(#c1121f,#ff5a63)}
+.prog b.spi{font:600 17px/1 Literata,Georgia,serif;font-variant-numeric:tabular-nums}
+.prog b.late{color:light-dark(#c1121f,#ff5a63)}.prog b.warn{color:var(--amb)}.prog b.good{color:var(--grn)}
 .card.pend{border-style:dashed;background:transparent}
 .card.pend:hover{transform:none;box-shadow:none;border-color:var(--rule)}
 .card.pend .thumb{background:var(--soft)}
@@ -168,50 +145,34 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
   // "today" can be pinned for reviews: ?date=2027-03-01
   const params = new URLSearchParams(location.search);
   const now = new Date(), TODAY = D(params.get('date')) || Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  let CUTOFF = TODAY;   // "cutoff" in projects.json replaces it when set
 
   // Standard project types of the company scope are always offered as filters, plus any other type found.
   const TYPES = ['MV/HV Substation', 'OHTL', 'Underground Cables'];
-  const STATUSES = [['Not started', ''], ['In progress', 's-prog'], ['Completed', 's-done'], ['On hold', 's-hold']];
+  // status comes from the project register (Current Project detail sheet): In Progress / Live
+  const STATUSES = [['In Progress', 's-prog'], ['Live', 's-done']];
   const REPORTS = ['Published', 'Data pending'];
   const state = { q: params.get('q') || '', type: params.get('type') || '', status: params.get('status') || '', report: params.get('report') || '', sort: params.get('sort') || 'finish' };
   let all = [], shown = [];
 
-  // planned value on a date: interpolate pvCurve, starting from 0 at the project start
-  function pvAt(s, t) {
-    const pts = (s.pvCurve || []).map(([d, v]) => [D(d), v]).filter(p => isFinite(p[0]));
-    if (!pts.length) return 0;
-    const st = D(s.start); if (isFinite(st) && st < pts[0][0]) pts.unshift([st, 0]);
-    if (t <= pts[0][0]) return t === pts[0][0] ? pts[0][1] : 0;
-    for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const [t0, v0] = pts[i - 1], [t1, v1] = pts[i]; return v0 + (v1 - v0) * (t - t0) / (t1 - t0); }
-    return pts[pts.length - 1][1];
-  }
-  // status: explicit "status" in projects.json wins; otherwise from baseline start/finish against today
-  function statusOf(p) {
-    if (p.status) return p.status;
-    const st = D(p.start), fi = D(p.finish);
-    if (isFinite(st) && TODAY < st) return 'Not started';
-    if (isFinite(fi) && TODAY > fi) return 'Completed';
-    return isFinite(st) ? 'In progress' : 'Not started';
-  }
   const qaCount = v => v && v.models ? Object.values(v.models).reduce((a, m) => a + (m.noRef || 0) + (m.refNA || 0) + (m.noAct || 0), 0) : null;
 
   async function getJSON(u) { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); }
 
   (async () => {
-    $('#asof').innerHTML = `Planned figures as of <b>${fmt(TODAY)}</b>`;
-    try {
+        try {
       const reg = await getJSON('projects/projects.json');
+      if (D(reg.cutoff)) CUTOFF = D(reg.cutoff);
       all = await Promise.all((reg.projects || []).map(async p => {
         const base = `projects/${encodeURIComponent(p.id)}/`;
         const [s, v] = p.placeholder ? [{}, null] : await Promise.all([getJSON(base + 'summary.json').catch(() => ({})), getJSON(base + 'validation.json').catch(() => null)]);
         // contract dates / budget from the register; a published schedule's own dates fill any gap
         const q = { ...p, s, base, type: p.type || s.type || 'Other', start: p.start || s.start, finish: p.finish || s.finish, budget: p.budget ?? s.budget ?? null,
           report: p.placeholder ? 'Data pending' : 'Published', qa: qaCount(v) };
-        q.status = statusOf(q); q.pv = pvAt(s, TODAY); q.planned = s.cost ? q.pv / s.cost : 0;
-        const st = D(q.start), fi = D(q.finish); q.elapsed = isFinite(st) && fi > st ? Math.max(0, Math.min(1, (TODAY - st) / (fi - st))) : null;
+        q.status = p.status || '–';
         return q;
       }));
-    } catch (e) { $('#scope').textContent = 'Could not load the project register (projects/projects.json).'; return; }
+    } catch (e) { $('#grid').innerHTML = '<p class="empty">Could not load the project register (projects/projects.json).</p>'; return; }
     for (const p of all) if (!TYPES.includes(p.type)) TYPES.push(p.type);
     for (const p of all) if (!STATUSES.some(x => x[0] === p.status)) STATUSES.push([p.status, 's-hold']);
     $('#q').value = state.q; $('#sort').value = state.sort;
@@ -228,55 +189,21 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     const q = state.q.trim().toLowerCase();
     const rows = all.filter(p => (!state.type || p.type === state.type) && (!state.status || p.status === state.status) && (!state.report || p.report === state.report)
       && (!q || `${p.name} ${p.code} ${p.s.location || ''}`.toLowerCase().includes(q)));
-    const by = { name: (a, b) => a.name.localeCompare(b.name), cost: (a, b) => (b.s.cost || 0) - (a.s.cost || 0), budget: (a, b) => (b.budget || 0) - (a.budget || 0),
-      planned: (a, b) => b.planned - a.planned, finish: (a, b) => (D(a.finish) || Infinity) - (D(b.finish) || Infinity) };
+    const by = { name: (a, b) => a.name.localeCompare(b.name), budget: (a, b) => (b.budget || 0) - (a.budget || 0),
+      planned: (a, b) => (b.planned ?? -1) - (a.planned ?? -1), actual: (a, b) => (b.actual ?? -1) - (a.actual ?? -1), spi: (a, b) => (a.spi ?? 9) - (b.spi ?? 9), finish: (a, b) => (D(a.finish) || Infinity) - (D(b.finish) || Infinity) };
     rows.sort(by[state.sort] || by.finish); shown = rows;
-    totals(rows); curve(rows); cards(rows);
+    totals(rows); cards(rows);
     const u = new URLSearchParams(); for (const k of ['q', 'type', 'status', 'report']) if (state[k]) u.set(k, state[k]);
     if (state.sort !== 'finish') u.set('sort', state.sort); if (params.get('date')) u.set('date', params.get('date'));
     history.replaceState(null, '', u.toString() ? '?' + u : location.pathname);
   }
 
+  // header figures: budget cost of the projects shown, and the cut-off date of the progress figures
   function totals(rows) {
-    const sum = k => rows.reduce((a, p) => a + (p.s[k] || 0), 0);
-    const cost = sum('cost'), els = sum('elements'), pv = rows.reduce((a, p) => a + p.pv, 0);
-    const prog = rows.filter(p => p.status === 'In progress').length;
-    const filtered = rows.length !== all.length, pub = rows.filter(p => !p.placeholder);
-    const budget = rows.reduce((a, p) => a + (p.budget || 0), 0), noBudget = rows.filter(p => !p.budget).length;
-    const pubBudget = pub.reduce((a, p) => a + (p.budget || 0), 0), pubCost = pub.filter(p => p.budget).reduce((a, p) => a + (p.s.cost || 0), 0);
-    $('#scope').textContent = filtered ? `Totals for the ${rows.length} of ${all.length} projects shown by the filters.` : all.length === 1 ? 'Totals for the 1 registered project.' : `Totals for all ${all.length} registered projects.`;
-    const k = (n, l) => `<div class="kpi"><div class="num">${n}</div><span>${l}</span></div>`;
-    $('#kpis').innerHTML = [
-      k(`${nf(rows.length)}<small>${pub.length} published</small>`, `Projects · ${prog} in progress`),
-      k(sar(budget), `Budget cost${noBudget ? ` · ${noBudget} without budget` : ''}`),
-      k(`${sar(cost)}${pubBudget ? `<small>${nf(pubCost / pubBudget * 100, 0)}% of budget</small>` : ''}`, `Modeled cost (BIM) · ${nf(els)} elements`),
-      k(`${sar(pv)}<small>${nf(cost ? pv / cost * 100 : 0, 1)}%</small>`, 'Planned value to date (published)'),
-    ].join('');
+    const budget = rows.reduce((a, p) => a + (p.budget || 0), 0);
+    $('#asof').innerHTML = `<div><span class="num">${sar(budget)}</span><span>Budget cost${rows.length !== all.length ? ` · ${rows.length} of ${all.length} projects` : ''}</span></div>
+      <div><span class="num">${fmt(CUTOFF)}</span><span>Cut-off date</span></div>`;
   }
-
-  // combined planned-value curve of the shown projects, with a "today" marker
-  function curve(rows) {
-    const svg = $('#curve'), W = svg.clientWidth || 480, H = svg.clientHeight || 150, pad = { l: 4, r: 4, t: 8, b: 20 };
-    const ts = [...new Set(rows.flatMap(p => [D(p.s.start), ...(p.s.pvCurve || []).map(x => D(x[0]))]).filter(isFinite))].sort((a, b) => a - b);
-    const cost = rows.reduce((a, p) => a + (p.s.cost || 0), 0);
-    if (ts.length < 2 || !cost) { svg.innerHTML = `<text x="0" y="20">No schedule data for the projects shown.</text>`; return; }
-    const t0 = ts[0], t1 = ts[ts.length - 1], vals = ts.map(t => rows.reduce((a, p) => a + pvAt(p.s, t), 0));
-    const x = t => pad.l + (t - t0) / (t1 - t0) * (W - pad.l - pad.r), y = v => pad.t + (1 - v / cost) * (H - pad.t - pad.b);
-    const line = ts.map((t, i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)},${y(vals[i]).toFixed(1)}`).join('');
-    const tt = Math.min(Math.max(TODAY, t0), t1), pv = rows.reduce((a, p) => a + p.pv, 0);
-    const ticks = []; for (let d = new Date(t0); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) { if (d.getUTCDate() !== 1) { d.setUTCDate(1); continue; } ticks.push(d.getTime()); }
-    const step = Math.max(1, Math.ceil(ticks.length / Math.max(2, Math.floor(W / 70))));
-    svg.innerHTML = `<title>Planned value ${sar(pv)} of ${sar(cost)} on ${fmt(TODAY)}</title>
-      ${[0, .5, 1].map(f => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(cost * f)}" y2="${y(cost * f)}" style="stroke:var(--rule)"/>`).join('')}
-      <text x="${W - pad.r}" y="${y(cost) - 2}" text-anchor="end">${sar(cost)}</text>
-      <path d="${line}L${x(t1)},${y(0)}L${x(t0)},${y(0)}Z" style="fill:var(--pru);opacity:.10"/>
-      <path d="${line}" style="fill:none;stroke:var(--pru);stroke-width:2"/>
-      ${ticks.filter((_, i) => i % step === 0).map(t => `<text x="${x(t)}" y="${H - 4}" text-anchor="middle">${new Date(t).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })}</text>`).join('')}
-      ${TODAY >= t0 && TODAY <= t1 ? `<line x1="${x(tt)}" x2="${x(tt)}" y1="${pad.t}" y2="${H - pad.b}" style="stroke:var(--ink)" stroke-dasharray="3 3"/>
-      <circle cx="${x(tt)}" cy="${y(pv)}" r="4" style="fill:var(--pru);stroke:var(--panel)" stroke-width="2"/>
-      <text x="${x(tt) + (x(tt) > W * .7 ? -8 : 8)}" y="${y(pv) - 8}" text-anchor="${x(tt) > W * .7 ? 'end' : 'start'}" style="fill:var(--ink);font-weight:600">Today ${nf(pv / cost * 100, 1)}%</text>` : ''}`;
-  }
-
   function cards(rows) {
     const g = $('#grid');
     if (!all.length) { g.innerHTML = '<p class="empty">No projects published yet.</p>'; return; }
@@ -286,19 +213,18 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
   // dummy card for a project registered before its model / BOQ / schedule are published
   function when(p) {
     const st = D(p.start), fi = D(p.finish);
-    return p.status === 'Not started' && isFinite(st) ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
-      : p.status === 'In progress' && isFinite(fi) ? `${nf(Math.ceil((fi - TODAY) / DAY))} days to finish` : p.status === 'Completed' ? `Finished ${fmt(fi)}` : '';
+    return isFinite(st) && TODAY < st ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
+      : isFinite(fi) && TODAY <= fi ? `${nf(Math.ceil((fi - TODAY) / DAY))} days to finish` : isFinite(fi) ? `Finished ${fmt(fi)}` : '';
   }
-  // card for a project registered before its model / BOQ / schedule are published: contract data only
-  // progress block shared by both card kinds: planned (from the P6 S-curve), actual and delay (N/A until actual P6 updates exist)
+  // progress block shared by both card kinds: planned / actual progress and SPI from the project register (Current Project detail sheet)
   function progress(p) {
     const val = v => v == null ? null : Math.max(0, Math.min(100, v * 100));
-    const plan = p.placeholder || !p.s.cost ? null : val(p.planned), act = val(p.actual ?? p.s.actual ?? null);
-    const delay = p.delayDays ?? p.s.delayDays ?? null;
+    const plan = val(p.planned ?? null), act = val(p.actual ?? null), spi = p.spi ?? null;
     const bar = (lbl, v, cls) => `<div class="row"><span>${lbl}</span><b>${v == null ? 'N/A' : nf(v, 1) + '%'}</b></div>
       <div class="track ${cls}" role="progressbar" aria-label="${lbl}" ${v == null ? 'aria-valuetext="N/A"' : `aria-valuenow="${v.toFixed(1)}"`} aria-valuemin="0" aria-valuemax="100"><i style="width:${v || 0}%"></i></div>`;
+    const spiCls = spi == null ? '' : spi >= 1 ? 'good' : spi >= 0.9 ? 'warn' : 'late';
     return `<div class="prog">${bar('Planned progress', plan, '')}${bar('Actual progress', act, 'act')}
-      <div class="row delay"><span>Delay</span><b class="${delay > 0 ? 'late' : ''}">${delay == null ? 'N/A' : delay > 0 ? `${nf(delay)} days late` : 'On schedule'}</b></div>
+      <div class="row delay"><span>SPI</span><b class="spi ${spiCls}">${spi == null ? 'N/A' : nf(spi, 2)}</b></div>
       <div class="row dates"><span>${fmt(D(p.start))} → ${fmt(D(p.finish))}</span><span>${esc(when(p))}</span></div></div>`;
   }
   // card for a project registered before its model / BOQ / schedule are published
@@ -332,7 +258,6 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
   });
   $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
-  new ResizeObserver(() => all.length && curve(shown)).observe($('#curve'));
 }
 </script>
 </body>
