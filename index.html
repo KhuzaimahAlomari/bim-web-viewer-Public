@@ -107,9 +107,10 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .track i{display:block;height:100%;background:var(--pru);border-radius:3px}
 .models{display:flex;flex-wrap:wrap;gap:5px}
 .models span{font-size:11.5px;border:1px solid var(--rule);border-radius:5px;padding:1px 7px;color:var(--mute)}
-.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
 .foot>div{flex:1 1 auto}.foot>div span{display:block}
 .foot .open{flex:none;color:var(--pru);font-weight:600;font-size:14px;white-space:nowrap}
+.prog{margin-top:auto}   /* push the progress block to the card bottom so bars line up across a row */
 .prog .row+.track{margin-bottom:10px}
 .track.act i{background:var(--grn)}
 .prog .delay{padding-top:8px;border-top:1px solid var(--rule)}
@@ -123,7 +124,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .badge.r{left:auto;right:12px}
 .track.grey i{background:var(--mute)}
 .s-pend i{background:transparent;border:1.5px solid var(--mute)}
-.foot .soon{flex:none;color:var(--mute);font-weight:600;white-space:nowrap}
+.foot .soon{flex:none;color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
 .empty{grid-column:1/-1;color:var(--mute);padding:40px 0;text-align:center}
 .empty button{margin-top:10px}
 </style>
@@ -237,8 +238,8 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
         <span class="badge ${cls}"><i></i>${esc(p.status)}</span></div>
       <div class="body">
         <div><div class="meta">${esc(p.code)} · ${esc(p.type)}${s.location ? ' · ' + esc(s.location) : ''}</div><h2>${esc(p.name)}</h2></div>
-        ${progress(p)}
         <div class="models">${(p.models || s.models || []).map(m => `<span>${esc(m.name)}</span>`).join('')}</div>
+        ${progress(p)}
         <div class="foot"><span class="open">Open report ›</span></div>
       </div></a>`;
   }
