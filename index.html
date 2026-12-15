@@ -81,7 +81,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
         <option value="budget">Budget cost</option>
         <option value="planned">Planned progress</option>
         <option value="actual">Actual progress</option>
-        <option value="spi">SPI (lowest first)</option>
+        <option value="delay">Delay (longest first)</option>
         <option value="name">Name</option>
       </select>
     </label>
@@ -107,14 +107,14 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .track i{display:block;height:100%;background:var(--pru);border-radius:3px}
 .models{display:flex;flex-wrap:wrap;gap:5px}
 .models span{font-size:11.5px;border:1px solid var(--rule);border-radius:5px;padding:1px 7px;color:var(--mute)}
-.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:end;gap:4px 12px;padding-top:12px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
 .foot>div{flex:1 1 auto}.foot>div span{display:block}
 .foot .open{flex:none;color:var(--pru);font-weight:600;font-size:14px;white-space:nowrap}
 .prog .row+.track{margin-bottom:10px}
 .track.act i{background:var(--grn)}
 .prog .delay{padding-top:8px;border-top:1px solid var(--rule)}
 .prog .dates{margin-top:8px}
-.prog b.spi{font:600 17px/1 Literata,Georgia,serif;font-variant-numeric:tabular-nums}
+.prog b.big{font:600 17px/1 Literata,Georgia,serif;font-variant-numeric:tabular-nums}
 .prog b.late{color:light-dark(#c1121f,#ff5a63)}.prog b.warn{color:var(--amb)}.prog b.good{color:var(--grn)}
 .card.pend{border-style:dashed;background:transparent}
 .card.pend:hover{transform:none;box-shadow:none;border-color:var(--rule)}
@@ -190,7 +190,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     const rows = all.filter(p => (!state.type || p.type === state.type) && (!state.status || p.status === state.status) && (!state.report || p.report === state.report)
       && (!q || `${p.name} ${p.code} ${p.s.location || ''}`.toLowerCase().includes(q)));
     const by = { name: (a, b) => a.name.localeCompare(b.name), budget: (a, b) => (b.budget || 0) - (a.budget || 0),
-      planned: (a, b) => (b.planned ?? -1) - (a.planned ?? -1), actual: (a, b) => (b.actual ?? -1) - (a.actual ?? -1), spi: (a, b) => (a.spi ?? 9) - (b.spi ?? 9), finish: (a, b) => (D(a.finish) || Infinity) - (D(b.finish) || Infinity) };
+      planned: (a, b) => (b.planned ?? -1) - (a.planned ?? -1), actual: (a, b) => (b.actual ?? -1) - (a.actual ?? -1), delay: (a, b) => (b.delayDays ?? -1) - (a.delayDays ?? -1), finish: (a, b) => (D(a.finish) || Infinity) - (D(b.finish) || Infinity) };
     rows.sort(by[state.sort] || by.finish); shown = rows;
     totals(rows); cards(rows);
     const u = new URLSearchParams(); for (const k of ['q', 'type', 'status', 'report']) if (state[k]) u.set(k, state[k]);
@@ -209,21 +209,14 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
     g.innerHTML = rows.map(p => p.placeholder ? pending(p) : card(p)).join('');
   }
   // dummy card for a project registered before its model / BOQ / schedule are published
-  function when(p) {
-    const st = D(p.start), fi = D(p.finish);
-    return isFinite(st) && TODAY < st ? `Starts in ${Math.ceil((st - TODAY) / DAY)} days`
-      : isFinite(fi) && TODAY <= fi ? `${nf(Math.ceil((fi - TODAY) / DAY))} days to finish` : isFinite(fi) ? `Finished ${fmt(fi)}` : '';
-  }
-  // progress block shared by both card kinds: planned / actual progress and SPI from the project register (Current Project detail sheet)
+  // progress block shared by both card kinds: planned / actual progress and delay (days) from the project register (Current Project detail sheet)
   function progress(p) {
     const val = v => v == null ? null : Math.max(0, Math.min(100, v * 100));
-    const plan = val(p.planned ?? null), act = val(p.actual ?? null), spi = p.spi ?? null;
+    const plan = val(p.planned ?? null), act = val(p.actual ?? null), delay = p.delayDays ?? null;
     const bar = (lbl, v, cls) => `<div class="row"><span>${lbl}</span><b>${v == null ? 'N/A' : nf(v, 1) + '%'}</b></div>
       <div class="track ${cls}" role="progressbar" aria-label="${lbl}" ${v == null ? 'aria-valuetext="N/A"' : `aria-valuenow="${v.toFixed(1)}"`} aria-valuemin="0" aria-valuemax="100"><i style="width:${v || 0}%"></i></div>`;
-    const spiCls = spi == null ? '' : spi >= 1 ? 'good' : spi >= 0.9 ? 'warn' : 'late';
     return `<div class="prog">${bar('Planned progress', plan, '')}${bar('Actual progress', act, 'act')}
-      <div class="row delay"><span>SPI</span><b class="spi ${spiCls}">${spi == null ? 'N/A' : nf(spi, 2)}</b></div>
-      <div class="row dates"><span>${fmt(D(p.start))} → ${fmt(D(p.finish))}</span><span>${esc(when(p))}</span></div></div>`;
+      <div class="row delay"><span>Delay</span><b class="big ${delay > 0 ? 'late' : delay === 0 ? 'good' : ''}">${delay == null ? 'N/A' : `${nf(delay)} day${delay === 1 ? '' : 's'}`}</b></div></div>`;
   }
   // card for a project registered before its model / BOQ / schedule are published
   function pending(p) {
@@ -234,7 +227,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
       <div class="body">
         <div><div class="meta">${p.code ? esc(p.code) + ' · ' : ''}${esc(p.type)}</div><h2>${esc(p.name)}</h2></div>
         ${progress(p)}
-        <div class="foot"><div><span>Model, BOQ and P6 not yet linked</span></div><span class="soon">Report in preparation</span></div>
+        <div class="foot"><span class="soon">Report in preparation</span></div>
       </div></div>`;
   }
   function card(p) {
@@ -246,7 +239,7 @@ header p{color:var(--mute);margin:6px 0 0;max-width:62ch}
         <div><div class="meta">${esc(p.code)} · ${esc(p.type)}${s.location ? ' · ' + esc(s.location) : ''}</div><h2>${esc(p.name)}</h2></div>
         ${progress(p)}
         <div class="models">${(p.models || s.models || []).map(m => `<span>${esc(m.name)}</span>`).join('')}</div>
-        <div class="foot"><div><span>${esc(s.schedule || 'Schedule')} · data date ${fmt(D(s.dataDate))}</span></div><span class="open">Open report ›</span></div>
+        <div class="foot"><span class="open">Open report ›</span></div>
       </div></a>`;
   }
 

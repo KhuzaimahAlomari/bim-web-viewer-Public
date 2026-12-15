@@ -17,7 +17,8 @@
    "spi": 0.91,
    "projectManager": "Darvesh Mohideen",
    "awardDate": "2026-01-29",
-   "contractDate": "2026-02-18"
+   "contractDate": "2026-02-18",
+   "delayDays": null
   },
   {
    "id": "cultural-oasis",
@@ -36,7 +37,8 @@
    "spi": 0.92,
    "projectManager": "Ahmed Elewa",
    "awardDate": "2025-10-29",
-   "contractDate": "2025-12-11"
+   "contractDate": "2025-12-11",
+   "delayDays": null
   },
   {
    "id": "mowaih-2-pv-bsp",
@@ -55,7 +57,8 @@
    "spi": 0.77,
    "projectManager": "Ahmad Alawneh",
    "awardDate": "2025-10-20",
-   "contractDate": "2025-11-04"
+   "contractDate": "2025-11-04",
+   "delayDays": 31
   },
   {
    "id": "king-abdulaziz-road-3",
@@ -74,7 +77,8 @@
    "spi": 0.82,
    "projectManager": "Mohammed Salem Baqadeem",
    "awardDate": "2025-12-28",
-   "contractDate": "2026-01-12"
+   "contractDate": "2026-01-12",
+   "delayDays": 201
   },
   {
    "id": "al-noor",
@@ -93,7 +97,8 @@
    "spi": 0.55,
    "projectManager": "Tabraiz Ahmed Bashir",
    "awardDate": "2026-01-01",
-   "contractDate": "2026-01-12"
+   "contractDate": "2026-01-12",
+   "delayDays": 204
   },
   {
    "id": "al-khushaybi-pp13-expansion",
@@ -112,7 +117,8 @@
    "spi": 0.63,
    "projectManager": "md.kashif@algihaz.com",
    "awardDate": "2026-01-29",
-   "contractDate": "2026-02-26"
+   "contractDate": "2026-02-26",
+   "delayDays": null
   },
   {
    "id": "ghazalan-3-ohtl",
@@ -131,7 +137,8 @@
    "spi": 0.52,
    "projectManager": "Shahir Shaikh",
    "awardDate": "2025-12-24",
-   "contractDate": "2026-01-15"
+   "contractDate": "2026-01-15",
+   "delayDays": 231
   },
   {
    "id": "tathleeth-pv-ohtl",
@@ -150,7 +157,8 @@
    "spi": 0.79,
    "projectManager": "Baki Molla",
    "awardDate": "2026-01-29",
-   "contractDate": "2026-02-18"
+   "contractDate": "2026-02-18",
+   "delayDays": 92
   },
   {
    "id": "al-khushaybi-pp13-ohtl",
@@ -169,7 +177,8 @@
    "spi": 0.43,
    "projectManager": "Muhammad Nadeem Hussain",
    "awardDate": "2026-02-01",
-   "contractDate": "2026-02-26"
+   "contractDate": "2026-02-26",
+   "delayDays": 61
   },
   {
    "id": "al-yasmeen",
@@ -204,7 +213,8 @@
    "contractDate": "2026-02-12",
    "planned": 0.2073,
    "actual": 0.2222,
-   "spi": 1.07
+   "spi": 1.07,
+   "delayDays": 105
   }
  ]
 }
