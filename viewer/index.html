@@ -46,7 +46,7 @@ button{font:inherit;color:inherit}
 .gh b{font:600 15px Literata,Georgia,serif;white-space:nowrap}.gcap{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gtog{width:32px;height:32px;border:0;background:none;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:var(--mute)}.gtog:hover{background:var(--soft)}
 .gtog svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}.gtog[aria-expanded=false] svg{transform:rotate(-90deg)}
-.gbody{height:190px;overflow:auto;border-top:1px solid var(--rule)}.gbody[hidden]{display:none}
+.gbody{height:210px;overflow:auto;border-top:1px solid var(--rule)}.gbody[hidden]{display:none}
 .grow{display:grid;grid-template-columns:270px minmax(0,1fr);width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit;min-height:38px;border-bottom:1px solid var(--rule)}
 .grow:hover{background:var(--soft)}.grow[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--pru)}
 .gn{padding:5px 10px 5px 14px;border-right:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;min-width:0}
@@ -54,6 +54,8 @@ button{font:inherit;color:inherit}
 .gt{position:relative;overflow:hidden}
 .gb{position:absolute;top:50%;height:14px;margin-top:-7px;background:color-mix(in srgb,#2f7fd0 38%,var(--panel));border-radius:3px;min-width:3px}
 .gb>i{position:absolute;inset:0 auto 0 0;background:#2f7fd0;border-radius:3px}
+.gb.dn{background:color-mix(in srgb,var(--mute) 55%,var(--panel))}.gb.dn>i{background:color-mix(in srgb,var(--mute) 55%,var(--panel))}
+.ctd{margin-left:auto;text-align:right;padding-left:16px;flex:none}.ctd span{display:block;font-size:12px;font-weight:500;color:var(--mute)}.ctd b{font:600 18px/1.15 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.ctd small{display:block;font-size:11px;color:var(--mute)}
 .gb.nx{background:color-mix(in srgb,var(--mute) 30%,var(--panel))}
 .gc,.gtd{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--ink)}.gtd{border-left:1.5px dashed var(--car)}
 .gax{position:sticky;top:0;z-index:1;background:var(--panel);cursor:default;min-height:24px}.gax:hover{background:var(--panel)}
@@ -150,7 +152,7 @@ button{font:inherit;color:inherit}
     <div class="load" id="load"><div><p id="loadtxt">Loading model…</p><div class="bar"><i id="loadbar"></i></div></div></div>
   </section>
   <section class="gantt" id="gantt" aria-label="Activities in progress">
-    <div class="gh"><button class="gtog" id="gtog" aria-expanded="true" aria-controls="gbody"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button><b id="acth">Activities in progress</b><span class="gcap" id="actcap"></span></div>
+    <div class="gh"><button class="gtog" id="gtog" aria-expanded="true" aria-controls="gbody"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button><b id="acth">Activities to date</b><span class="gcap" id="actcap"></span><div class="ctd" id="ctd"></div></div>
     <div class="gbody" id="gbody"><div id="acts"></div></div>
   </section>
   </div>
@@ -244,6 +246,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=47485a1dcb"></script>
+<script type="module" src="app.js?v=36caaf88fa"></script>
 </body>
 </html>
