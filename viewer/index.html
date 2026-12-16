@@ -90,6 +90,13 @@ button{font:inherit;color:inherit}
 .chp .x{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:18px}
 .ch{padding:16px 18px 14px;border-bottom:1px solid var(--rule)}
 .ch h3{font:600 16px/1.2 Literata,Georgia,serif;margin:0 0 4px}.ch .cap{color:var(--mute);font-size:12.5px;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis>div{background:var(--soft);border-radius:8px;padding:7px 10px}.kpis span{display:block;font-size:12px;font-weight:500;color:var(--mute)}.kpis b{display:block;font:600 19px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.kpis small{display:block;font-size:11px;color:var(--mute)}.kpis .pend b{color:var(--mute);font-style:italic}
+.daily{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.daily[hidden]{display:none}
+.dlg{background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:14px 18px 16px}
+.dlg header{display:flex;align-items:center;gap:8px;margin-bottom:4px}.dlg h3{font:600 18px/1.2 Literata,Georgia,serif;margin:0;flex:1;text-align:center}
+.dnav,.dx{border:1px solid var(--rule);background:var(--soft);color:inherit;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer}.dnav:disabled{opacity:.35;cursor:default}.dx{margin-left:6px}
+.cv.dcv{height:300px}.dlg h4{font-size:13px;margin:10px 0 6px}
+@media(max-width:700px){.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.dcv{height:240px}}
 .chip{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;background:var(--soft);border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:8px}.chip span{color:var(--mute)}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:4px 0}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .cs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:4px 0}.cs select{flex:1;min-width:0;height:34px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:13px;padding:0 8px}
@@ -214,6 +221,12 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 .legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 @media(max-width:600px){.tl{grid-template-columns:auto minmax(0,1fr)}.date{grid-column:1/3;text-align:left;display:flex;gap:10px;align-items:baseline}.legend{grid-column:1/3}.ticks .m{display:none}}
 </style>
+<div class="daily" id="daily" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dl-t">
+  <header><button class="dnav" id="dl-prev" aria-label="Previous month">‹</button><h3 id="dl-t">Budget spend</h3><button class="dnav" id="dl-next" aria-label="Next month">›</button><button class="dx" id="dl-x" aria-label="Close">×</button></header>
+  <div class="kpis k4" id="dl-k"></div>
+  <div class="lg"><span><i style="background:#4a72ab"></i>Baseline per day</span><span><i style="background:#12857c"></i>Actual per day</span><span><i style="background:#1f3b63;height:2px"></i>Cumulative in month</span><span><i style="background:#0b5f58;height:2px"></i>Actual cumulative</span></div>
+  <div class="cv dcv" id="cv-daily"></div><p class="cap">Daily baseline = each activity's BIM amount spread evenly over its planned calendar days. Actual daily spend pending. ← → change month · Esc closes.</p>
+  <div class="alist" id="dl-a"></div></div></div>
 <footer class="tl" aria-label="Timeline">
   <button class="play" id="play" aria-label="Play timeline"><svg viewBox="0 0 16 16" id="playic"><path d="M4 2l10 6-10 6z"/></svg></button>
   <div class="track"><div class="ticks" id="ticks"></div><input type="range" id="slider" min="0" max="100" value="0" aria-label="Timeline date"></div>
@@ -246,6 +259,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=36caaf88fa"></script>
+<script type="module" src="app.js?v=dbe8e57112"></script>
 </body>
 </html>
