@@ -43,7 +43,7 @@ button{font:inherit;color:inherit}
 .lcol{display:flex;flex-direction:column;min-height:0;min-width:0}.lcol .stage{flex:1;min-height:200px}
 .gantt{border-top:1px solid var(--rule);background:var(--panel);flex:none}
 .gh{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px}
-.gh b{font:600 15px Literata,Georgia,serif;white-space:nowrap}.gcap{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gh b{font:600 15px Literata,Georgia,serif;white-space:nowrap;flex:none}.gcap{flex:1 1 0;min-width:0;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gtog{width:32px;height:32px;border:0;background:none;border-radius:8px;cursor:pointer;display:grid;place-items:center;color:var(--mute)}.gtog:hover{background:var(--soft)}
 .gtog svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}.gtog[aria-expanded=false] svg{transform:rotate(-90deg)}
 .gbody{height:210px;overflow:auto;border-top:1px solid var(--rule)}.gbody[hidden]{display:none}
@@ -165,12 +165,12 @@ button{font:inherit;color:inherit}
   </div>
 
 <style>
-.cards{overflow:auto;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(max(310px,calc(50% - 1px)),1fr));align-content:start}
+.cards{overflow:auto;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fit,minmax(max(300px,calc(50% - 6px)),1fr));align-content:start;grid-auto-rows:max-content;gap:12px;padding:0 12px 14px;background:light-dark(#f3f5f8,#0d1015)}
 
-.cards>.card{border-right:1px solid var(--rule)}.chwrap{display:contents}
+.cards .card{background:var(--panel);border:1px solid light-dark(#d3d8e0,#2c323d);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px light-dark(rgba(16,19,26,.06),rgba(0,0,0,.35))}.chwrap{display:contents}
 .rsz{cursor:col-resize;background:var(--rule);position:relative;touch-action:none}.rsz::after{content:"";position:absolute;left:1px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:2px;background:var(--mute);opacity:.5}
 .rsz:hover,.rsz:focus-visible,.rsz.on{background:var(--pru)}.rsz:hover::after,.rsz.on::after{background:#fff;opacity:.9}
-.cbar{grid-column:1/-1;position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 18px;background:var(--panel);border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
+.cbar{grid-column:1/-1;margin:0 -12px;position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 18px;background:var(--panel);border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--mute)}
 .cbar button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);cursor:pointer;font-size:12.5px}
 .cbar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
 .grph{grid-column:1/-1;padding:16px 18px 4px;font:600 19px/1.2 Literata,Georgia,serif;border-bottom:1px solid var(--rule)}
@@ -179,6 +179,7 @@ button{font:inherit;color:inherit}
 .pinfo{display:grid;grid-template-columns:max-content minmax(0,1fr);margin-top:2px}.pi{display:contents}.pi>span,.pi>div{padding:9px 0;border-bottom:1px solid var(--rule)}.pi:last-child>span,.pi:last-child>div{border-bottom:0}
 .pi>span{font-size:13px;font-weight:500;color:var(--mute);padding-right:18px;align-self:stretch;display:flex;align-items:center}.pi b{display:block;font:600 17px/1.25 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.pi small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .cards .card>h2,.cards .card.ch>h3{margin:-16px -18px 12px;padding:11px 18px;font:700 17px/1.25 Literata,Georgia,serif;background:color-mix(in srgb,var(--pru) 13%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--pru) 30%,var(--rule));box-shadow:inset 4px 0 0 var(--pru)}
+@media(max-width:900px){.cards .card{margin-bottom:12px}}
 .gn .ck{font-style:normal;color:var(--mute);margin-right:2px}
 .card .lab{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:6px 0 2px}
 .card .cap{color:var(--mute);font-size:12px;margin:0 0 10px}
