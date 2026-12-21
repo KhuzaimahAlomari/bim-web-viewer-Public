@@ -231,7 +231,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 <div class="daily" id="daily" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dl-t">
   <header><button class="dnav" id="dl-prev" aria-label="Previous month">‹</button><h3 id="dl-t">Budget spend</h3><button class="dnav" id="dl-next" aria-label="Next month">›</button><button class="dx" id="dl-x" aria-label="Close">×</button></header>
   <div class="kpis k4" id="dl-k"></div>
-  <div class="lg"><span><i style="background:#4a72ab"></i>Baseline per day</span><span><i style="background:#12857c"></i>Actual per day</span><span><i style="background:#1f3b63;height:2px"></i>Cumulative in month</span><span><i style="background:#0b5f58;height:2px"></i>Actual cumulative</span></div>
+  <div class="lg" id="dl-lg"></div>
   <div class="cv dcv" id="cv-daily"></div><p class="cap"><span id="dl-n"></span> ← → change month · Esc closes.</p>
   <div class="alist" id="dl-a"></div></div></div>
 <footer class="tl" aria-label="Timeline">
@@ -266,6 +266,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=4845345eaf"></script>
+<script type="module" src="app.js?v=7743e45c9e"></script>
 </body>
 </html>
