@@ -90,7 +90,7 @@ button{font:inherit;color:inherit}
 .chp .x{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:18px}
 .ch{padding:16px 18px 14px;border-bottom:1px solid var(--rule)}
 .ch h3{font:600 16px/1.2 Literata,Georgia,serif;margin:0 0 4px}.ch .cap{color:var(--mute);font-size:12.5px;margin:0 0 8px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px}.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.kpis>div{background:var(--soft);border-radius:8px;padding:7px 10px}.kpis span{display:block;font-size:12px;font-weight:500;color:var(--mute)}.kpis b{display:block;font:600 19px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.kpis small{display:block;font-size:11px;color:var(--mute)}.kpis .pend b{color:var(--mute);font-style:italic}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px}.kpis.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpis .pd{background:color-mix(in srgb,#c4584a 12%,var(--soft))}.kpis .pd b{color:light-dark(#9b3a2f,#f0a196)}.kpis .rst{color:inherit;text-decoration:underline}.kpis>div{background:var(--soft);border-radius:8px;padding:7px 10px}.kpis span{display:block;font-size:12px;font-weight:500;color:var(--mute)}.kpis b{display:block;font:600 19px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.kpis small{display:block;font-size:11px;color:var(--mute)}.kpis .pend b{color:var(--mute);font-style:italic}
 .daily{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.daily[hidden]{display:none}
 .dlg{background:var(--panel);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:14px 18px 16px}
 .dlg header{display:flex;align-items:center;gap:8px;margin-bottom:4px}.dlg h3{font:600 18px/1.2 Literata,Georgia,serif;margin:0;flex:1;text-align:center}
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit}
 .cv{position:relative;height:190px}.cv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cv .ax{font-size:10.5px;fill:var(--mute)}.cv .note{font-size:12px}
 .ctip{position:fixed;z-index:60;max-width:340px;min-width:170px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;box-shadow:var(--shadow);padding:7px 10px;font-size:12px;pointer-events:none}
 .ctip>b{display:block;margin-bottom:3px}.ctip small{display:block;margin-top:4px;color:var(--car);font-size:11.5px}.ctip div{display:flex;justify-content:space-between;gap:12px}.ctip span{display:inline-flex;align-items:center;gap:5px;color:var(--mute)}.ctip i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.kpis.k3{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.kpis.k3 b{font-size:16px}
+.kpis.k3{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpis .pd b{white-space:nowrap}#kp-lab,#kp-eq{grid-template-columns:repeat(2,minmax(0,1fr))}#kp-lab .pd,#kp-eq .pd{grid-column:1/-1}.kpis.k3 b{font-size:16px}
 .pks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px}.pks .cs{margin:0}.pt tbody tr{cursor:pointer}.pt tbody tr:hover td{background:var(--soft)}.pt tbody tr.on td{background:color-mix(in srgb,var(--pru) 16%,var(--panel));font-weight:600}
 .cv.cv-tall{height:250px}svg text.sv{font-size:10px;font-weight:600;fill:#fff;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px}
 .ctip>div>span{min-width:0}.ctip>div>span>i{flex:none}.ctip em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ctip>div>b{white-space:nowrap;flex:none}.ctip .mo span{color:var(--mute);font-style:italic}svg .hov{fill:var(--ink);opacity:.06;pointer-events:none}
@@ -268,6 +268,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=96bdf760ad"></script>
+<script type="module" src="app.js?v=30c539e171"></script>
 </body>
 </html>
