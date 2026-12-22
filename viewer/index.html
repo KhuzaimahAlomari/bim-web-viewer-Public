@@ -90,7 +90,8 @@ button{font:inherit;color:inherit}
 .chp .x{border:0;background:none;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--mute);font-size:18px}
 .ch{padding:16px 18px 14px;border-bottom:1px solid var(--rule)}
 .ch h3{font:600 16px/1.2 Literata,Georgia,serif;margin:0 0 4px}.ch .cap{color:var(--mute);font-size:12.5px;margin:0 0 8px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px}.kpis.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpis .pd{background:color-mix(in srgb,#c4584a 12%,var(--soft))}.kpis .pd b{color:light-dark(#9b3a2f,#f0a196)}.kpis .pdw{grid-column:1/-1}.pd2 small{display:block}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px}.kpis.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpis .pd{background:color-mix(in srgb,#c4584a 12%,var(--soft))}.kpis .pd b{color:light-dark(#9b3a2f,#f0a196)}.dlf:empty{display:none}.dlf{margin:4px 0 8px}
+.kpis .pdw{grid-column:1/-1}.pd2 small{display:block}
 .pd2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 14px;margin:3px 0 2px}.pd2>div{min-width:0}.pd2 em{display:block;font-style:normal;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.pd2 b{font-size:16px!important}
 .kpis .rst{color:inherit;text-decoration:underline}.kpis>div{background:var(--soft);border-radius:8px;padding:7px 10px}.kpis span{display:block;font-size:12px;font-weight:500;color:var(--mute)}.kpis b{display:block;font:600 19px/1.2 Literata,Georgia,serif;font-variant-numeric:tabular-nums}.kpis small{display:block;font-size:11px;color:var(--mute)}.kpis .pend b{color:var(--mute);font-style:italic}
 .daily{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.daily[hidden]{display:none}
@@ -235,7 +236,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 </style>
 <div class="daily" id="daily" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dl-t">
   <header><button class="dnav" id="dl-prev" aria-label="Previous month">‹</button><h3 id="dl-t">Budget spend</h3><button class="dnav" id="dl-next" aria-label="Next month">›</button><button class="dx" id="dl-x" aria-label="Close">×</button></header>
-  <div class="kpis k4" id="dl-k"></div>
+  <div class="pks dlf" id="dl-f"></div><div class="kpis k4" id="dl-k"></div>
   <div class="lg" id="dl-lg"></div>
   <div class="cv dcv" id="cv-daily"></div><p class="cap"><span id="dl-n"></span> ← → change month · Esc closes.</p>
   <div class="alist" id="dl-a"></div></div></div>
@@ -271,6 +272,6 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--pru);cursor
 @media(max-width:600px){.top{padding:10px 14px}.top .sub{display:none}}
 </style>
 <script>addEventListener("error",function(e){var t=document.getElementById("loadtxt");if(t&&document.getElementById("load")){t.textContent="The report could not start ("+(e.message||"script error")+"). Refresh the page (Ctrl+F5) to load the latest version.";}});</script>
-<script type="module" src="app.js?v=e585f3e244"></script>
+<script type="module" src="app.js?v=4019cf5aef"></script>
 </body>
 </html>
