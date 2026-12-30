@@ -1,64 +1,121 @@
 {
  "boqColumnsMissing": [],
+ "boqRev0Live": true,
+ "dataFixes": {
+  "actualFromPlannedTwin:STR_A": 13,
+  "actualFromPlannedTwin:ELE_A": 80,
+  "actualFromPlannedTwin:MEC_A": 2063,
+  "refPrefix C\u2192E:ELE": 4563,
+  "refPrefix C\u2192M:MEC": 313,
+  "refPrefix C\u2192E:ELE_A": 2,
+  "refPrefix C\u2192M:MEC_A": 313
+ },
  "models": {
   "STR": {
-   "elements": 1161,
+   "elements": 1160,
    "noRef": 34,
    "refNA": 0,
-   "refLinked": 1127,
-   "refViaParent": 0,
+   "refLinked": 1126,
    "noAct": 37,
-   "actLinked": 1124
+   "actLinked": 1123,
+   "sameGuidInOtherVersion": 884
   },
   "ELE": {
-   "elements": 8150,
+   "elements": 7809,
    "noRef": 21,
    "refNA": 2649,
-   "refLinked": 5480,
-   "refViaParent": 2925,
+   "refLinked": 5139,
    "noAct": 0,
-   "actLinked": 7998
+   "actLinked": 7657,
+   "sameGuidInOtherVersion": 265
   },
   "MEC": {
-   "elements": 2116,
-   "noRef": 6,
+   "elements": 2111,
+   "noRef": 1734,
    "refNA": 0,
-   "refLinked": 2110,
-   "refViaParent": 0,
-   "noAct": 5,
-   "actLinked": 2111
+   "refLinked": 375,
+   "noAct": 9,
+   "actLinked": 1107,
+   "sameGuidInOtherVersion": 2063
   },
   "SITE": {
    "elements": 237,
    "noRef": 0,
    "refNA": 0,
    "refLinked": 237,
-   "refViaParent": 0,
    "noAct": 9,
-   "actLinked": 228
+   "actLinked": 228,
+   "sameGuidInOtherVersion": 230
+  },
+  "STR_A": {
+   "elements": 1541,
+   "noRef": 53,
+   "refNA": 0,
+   "refLinked": 1488,
+   "noAct": 58,
+   "actLinked": 1483,
+   "sameGuidInOtherVersion": 884
+  },
+  "ELE_A": {
+   "elements": 17195,
+   "noRef": 2423,
+   "refNA": 57,
+   "refLinked": 14715,
+   "noAct": 2390,
+   "actLinked": 14728,
+   "sameGuidInOtherVersion": 265
+  },
+  "MEC_A": {
+   "elements": 2656,
+   "noRef": 2279,
+   "refNA": 0,
+   "refLinked": 375,
+   "noAct": 602,
+   "actLinked": 1073,
+   "sameGuidInOtherVersion": 2063
+  },
+  "SITE_A": {
+   "elements": 923,
+   "noRef": 123,
+   "refNA": 0,
+   "refLinked": 800,
+   "noAct": 72,
+   "actLinked": 851,
+   "sameGuidInOtherVersion": 230
   }
  },
  "unmatchedRefs": [
   [
    "N/A",
-   2649
+   2706
+  ],
+  [
+   "PCS",
+   4
   ]
  ],
  "unmatchedActs": [
   [
+   "C.25.12",
+   1976
+  ],
+  [
    "N/A",
-   150
+   226
   ],
   [
    "Remote End (NAP-2 SS)",
-   2
+   3
   ]
  ],
- "rateDiffersFromBoq": 2258,
  "noQuantity": {
-  "STR": 0,
+  "STR": 32,
   "ELE": 2649,
-  "MEC": 0,
-  "SITE": 0
+  "MEC": 377,
+  "SITE": 237,
+  "STR_A": 0,
+  "ELE_A": 596,
+  "MEC_A": 377,
+  "SITE_A": 4
  }
 }

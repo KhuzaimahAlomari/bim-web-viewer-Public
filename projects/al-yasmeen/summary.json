@@ -4,44 +4,82 @@
  "name": "Al Yasmeen 110/13.8 kV Substation",
  "type": "MV/HV Substation",
  "location": null,
- "updated": "2026-12-22",
+ "updated": "2026-12-30",
  "schedule": "P6 baseline R00",
- "dataDate": "2026-02-12",
- "start": "2026-07-06",
- "finish": "2027-07-01",
- "elements": 11664,
- "linkedBoq": 8954,
- "linkedP6": 11461,
- "cost": 79000383,
- "activities": 142,
+ "scheduleActual": "P6 progress update \u00b7 Live models",
+ "dataDate": "2026-12-15",
+ "start": "2026-04-28",
+ "finish": "2027-07-03",
+ "elements": 11317,
+ "elementsActual": 22315,
+ "linkedBoq": 6877,
+ "linkedP6": 10115,
+ "cost": 75880559,
+ "activities": 161,
  "models": [
   {
    "tag": "STR",
    "name": "Structural",
-   "elements": 1161,
+   "set": "P",
+   "elements": 1160,
    "cost": 8059229,
-   "bytes": 713557
+   "bytes": 712545
   },
   {
    "tag": "ELE",
    "name": "Electrical",
-   "elements": 8150,
-   "cost": 64862716,
-   "bytes": 6445706
+   "set": "P",
+   "elements": 7809,
+   "cost": 64388862,
+   "bytes": 6331509
   },
   {
    "tag": "MEC",
    "name": "Mechanical",
-   "elements": 2116,
-   "cost": 5214214,
-   "bytes": 1069920
+   "set": "P",
+   "elements": 2111,
+   "cost": 2574811,
+   "bytes": 1056926
   },
   {
    "tag": "SITE",
    "name": "Site works",
+   "set": "P",
    "elements": 237,
-   "cost": 864223,
+   "cost": 857657,
    "bytes": 320677
+  },
+  {
+   "tag": "STR_A",
+   "name": "Structural",
+   "set": "A",
+   "elements": 1541,
+   "cost": 8155856,
+   "bytes": 744220
+  },
+  {
+   "tag": "ELE_A",
+   "name": "Electrical",
+   "set": "A",
+   "elements": 17195,
+   "cost": 67771412,
+   "bytes": 5861448
+  },
+  {
+   "tag": "MEC_A",
+   "name": "Mechanical",
+   "set": "A",
+   "elements": 2656,
+   "cost": 2558732,
+   "bytes": 1161978
+  },
+  {
+   "tag": "SITE_A",
+   "name": "Site works",
+   "set": "A",
+   "elements": 923,
+   "cost": 868907,
+   "bytes": 4914256
   }
  ],
  "pvCurve": [
@@ -67,63 +105,104 @@
   ],
   [
    "2027-01-01",
-   6043170
+   6043314
   ],
   [
    "2027-01-15",
-   6521095
+   6545545
   ],
   [
    "2027-02-01",
-   7531727
+   7336703
   ],
   [
    "2027-02-15",
-   8982292
+   8560204
   ],
   [
    "2027-03-01",
-   15185226
+   14432514
   ],
   [
    "2027-03-15",
-   20848772
+   19453871
   ],
   [
    "2027-04-01",
-   22641839
+   21034355
   ],
   [
    "2027-04-15",
-   53018433
+   50977215
   ],
   [
    "2027-05-01",
-   66841577
+   64260985
   ],
   [
    "2027-05-15",
-   70982946
+   68421323
   ],
   [
    "2027-06-01",
-   73070020
+   70494437
   ],
   [
    "2027-06-15",
-   73930452
+   70820876
   ],
   [
    "2027-07-01",
-   74169937
+   71050113
   ]
  ],
+ "acCurve": [
+  [
+   "2026-07-01",
+   4207
+  ],
+  [
+   "2026-07-15",
+   63102
+  ],
+  [
+   "2026-08-01",
+   136949
+  ],
+  [
+   "2026-09-01",
+   223195
+  ],
+  [
+   "2026-09-15",
+   245908
+  ],
+  [
+   "2026-11-15",
+   2166388
+  ],
+  [
+   "2026-12-01",
+   3121393
+  ],
+  [
+   "2026-12-15",
+   3825657
+  ]
+ ],
+ "plannedToDate": 5467458,
+ "actualToDate": 3825657,
+ "progressPlanned": 6.9,
+ "progressActual": 4.6,
  "totals": {
-  "budget": 91797055,
+  "budget": 91902160,
   "bim": 79247182,
-  "allocated": 79000383,
-  "linesLinked": 144,
-  "bimNotInModel": 246807
+  "bimL": 83849702,
+  "allocated": 75880559,
+  "allocatedL": 79354908,
+  "linesLinked": 139,
+  "linesLinkedL": 167,
+  "bimNotInModel": 3366625
  },
  "projectManager": "Ahmed Awad",
  "awardDate": "2026-01-25",
@@ -131,5 +210,6 @@
  "budget": 91904875.53,
  "p6Start": "2026-02-12",
  "p6Finish": "2028-01-12",
- "completionDays": 700
+ "completionDays": 700,
+ "forecastFinish": "2028-04-25"
 }

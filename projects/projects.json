@@ -188,22 +188,46 @@
    "models": [
     {
      "tag": "STR",
-     "name": "Structural"
+     "name": "Structural",
+     "set": "P"
     },
     {
      "tag": "ELE",
-     "name": "Electrical"
+     "name": "Electrical",
+     "set": "P"
     },
     {
      "tag": "MEC",
-     "name": "Mechanical"
+     "name": "Mechanical",
+     "set": "P"
     },
     {
      "tag": "SITE",
-     "name": "Site works"
+     "name": "Site works",
+     "set": "P"
+    },
+    {
+     "tag": "STR_A",
+     "name": "Structural",
+     "set": "A"
+    },
+    {
+     "tag": "ELE_A",
+     "name": "Electrical",
+     "set": "A"
+    },
+    {
+     "tag": "MEC_A",
+     "name": "Mechanical",
+     "set": "A"
+    },
+    {
+     "tag": "SITE_A",
+     "name": "Site works",
+     "set": "A"
     }
    ],
-   "updated": "2026-12-22",
+   "updated": "2026-12-30",
    "status": "Live",
    "budget": 91904875.53,
    "start": "2026-02-12",
